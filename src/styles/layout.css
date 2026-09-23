@@ -666,85 +666,132 @@
   position: relative;
   background: var(--forest-deep);
   color: var(--on-dark);
-  overflow: hidden;
-  padding-top: clamp(72px, 9vw, 128px);
+  padding-top: clamp(48px, 5vw, 72px);
 }
 .footer a {
-  transition: color 0.3s;
+  transition: color 0.3s, border-color 0.3s, background-color 0.3s;
 }
 .footer a:hover {
   color: var(--gold-soft);
 }
-.footer__top {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr;
-  gap: clamp(32px, 5vw, 80px);
-  padding-bottom: 56px;
+/* centred brand block */
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  padding-bottom: clamp(36px, 4vw, 52px);
   border-bottom: 1px solid var(--line-light);
+}
+.footer__emblem img {
+  display: block;
+  width: auto;
+  height: 96px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
 }
 .footer__tagline {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
-  line-height: 1.25;
-  margin: 26px 0 22px;
-  max-width: 22ch;
-}
-.footer__promises {
-  list-style: none;
-  padding: 0;
+  font-size: clamp(1.1625rem, 1.0625rem + 0.35vw, 1.3625rem);
+  line-height: 1.4;
   margin: 0;
-  display: grid;
-  gap: 8px;
-  color: var(--on-dark-muted);
-  font-size: var(--fs-sm);
+  color: var(--on-dark);
 }
-.footer__promises li {
+.footer__pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  gap: 10px;
-  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
-.footer__promises svg {
+.footer__pills--start {
+  justify-content: flex-start;
+}
+.footer__pills li,
+.footer__pills a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--line-light);
+  border-radius: 999px;
+  font-size: 0.875rem; /* 14 */
+  line-height: 1.2;
+  color: var(--on-dark-muted);
+}
+.footer__pills--start li {
+  padding: 0;
+  border: 0;
+}
+.footer__pills a {
+  color: var(--on-dark);
+}
+.footer__pills a:hover {
+  border-color: var(--gold-soft);
+}
+.footer__pills svg {
+  flex: none;
   color: var(--gold-soft);
+}
+/* link columns */
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 40px clamp(24px, 3vw, 48px);
+  align-items: start;
+  padding-block: clamp(36px, 4vw, 52px);
+}
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
 }
 .footer__title {
   font-family: var(--font-sans);
-  font-size: var(--fs-xs);
+  font-size: 0.75rem; /* 12 */
   font-weight: 500;
+  line-height: 1;
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
   color: var(--gold-soft);
-  margin: 0 0 16px;
+  margin: 0 0 4px;
 }
-.footer__contact {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  color: var(--on-dark-muted);
-  font-size: var(--fs-sm);
-}
-.footer__contact .footer__title:not(:first-child) {
-  margin-top: 18px;
-}
-.footer__contact a {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  color: var(--on-dark);
-}
-.footer__contact address {
+.footer__text {
+  margin: 0;
+  font-size: 0.875rem; /* 14 */
   font-style: normal;
   line-height: 1.7;
-}
-.footer__news p {
   color: var(--on-dark-muted);
-  font-size: var(--fs-sm);
+}
+.footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 0.875rem; /* 14 */
+  line-height: 1.5;
+}
+.footer__list a {
+  color: var(--on-dark);
+}
+.footer__list .footer__accent {
+  color: var(--gold-soft);
 }
 .footer__form {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  width: 100%;
 }
 .footer__form .input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
   background: rgba(255, 255, 255, 0.05);
   border-color: var(--line-light);
   color: var(--on-dark);
@@ -756,73 +803,50 @@
   background: rgba(255, 255, 255, 0.09);
   border-color: var(--gold-soft);
 }
-.footer__social {
-  display: flex;
-  gap: 4px;
-  margin-top: 22px;
-  margin-left: -10px;
-}
-.footer__social .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-.footer__nav {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-  padding-block: 56px;
-}
-.footer__nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-  font-size: var(--fs-sm);
-  color: var(--on-dark-muted);
-}
-.footer__word {
-  font-family: var(--font-display);
-  font-size: clamp(5rem, 19vw, 21rem);
-  line-height: 0.8;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  text-align: center;
-  color: rgba(241, 235, 223, 0.07);
-  user-select: none;
-  margin-bottom: -0.12em;
+.footer__form .btn {
+  flex: none;
+  min-height: 46px;
+  padding-inline: 22px;
 }
 .footer__bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-block: 22px 28px;
-  border-top: 1px solid var(--line-light);
-  font-size: 11px;
+  position: relative;
+  padding-block: 20px 24px;
+  text-align: center;
+  font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--on-dark-muted);
-  position: relative;
+}
+.footer__bottom::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+  border-top: 1px solid var(--line-light);
 }
 .footer__bottom p {
   margin: 0;
 }
-@media (max-width: 980px) {
-  .footer__top {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 1120px) {
+  .footer__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .footer__brand {
-    grid-column: 1 / -1;
-  }
-  .footer__nav {
-    grid-template-columns: 1fr 1fr;
+  .footer__col:last-child {
+    grid-column: span 2;
   }
 }
-@media (max-width: 560px) {
-  .footer__top {
-    grid-template-columns: 1fr;
+@media (max-width: 680px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
   }
-  .footer__nav {
-    gap: 36px 20px;
+  .footer__col:first-child,
+  .footer__col:nth-child(2),
+  .footer__col:last-child {
+    grid-column: 1 / -1;
+  }
+  .footer__emblem img {
+    height: 80px;
   }
 }
 

@@ -6,3 +6,6 @@ _scrape
 .env
 .env.local
 .vercel-cli
+
+.vercel
+.env*

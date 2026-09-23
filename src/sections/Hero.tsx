@@ -30,13 +30,14 @@ export function Hero() {
       gsap.to('.hero__media-main img', { scale: 1.14, yPercent: 7, ease: 'none', scrollTrigger: st });
       gsap.to('.hero__media-main', { yPercent: 10, ease: 'none', scrollTrigger: st });
       gsap.to('.hero__media-alt', { yPercent: -45, rotate: -3, ease: 'none', scrollTrigger: st });
-      gsap.to('.hero__content', { y: -150, autoAlpha: 0.12, ease: 'none', scrollTrigger: st });
-      gsap.to('.hero__foot', { autoAlpha: 0, ease: 'none', scrollTrigger: { ...st, end: '30% top' } });
+      // explicit start values: the route fade hides <main> while these are created, so implicit starts read as 0
+      gsap.fromTo('.hero__content', { y: 0, autoAlpha: 1 }, { y: -150, autoAlpha: 0.12, ease: 'none', scrollTrigger: st });
+      gsap.fromTo('.hero__foot', { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', immediateRender: false, scrollTrigger: { ...st, end: '30% top' } });
     },
     mobile: () => {
       const st = { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: 1 };
       gsap.to('.hero__media-main img', { scale: 1.12, yPercent: 6, ease: 'none', scrollTrigger: st });
-      gsap.to('.hero__content', { y: -70, autoAlpha: 0.2, ease: 'none', scrollTrigger: st });
+      gsap.fromTo('.hero__content', { y: 0, autoAlpha: 1 }, { y: -70, autoAlpha: 0.2, ease: 'none', scrollTrigger: st });
     },
   });
 
