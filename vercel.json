@@ -1,0 +1,46 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run vercel-build",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/about", "destination": "/pages/about", "permanent": true },
+    { "source": "/contact", "destination": "/pages/contact", "permanent": true },
+    { "source": "/support", "destination": "/pages/support", "permanent": true },
+    { "source": "/faqs", "destination": "/pages/faqs", "permanent": true },
+    { "source": "/faq", "destination": "/pages/faqs", "permanent": true },
+    { "source": "/yoga", "destination": "/pages/yoga-classes", "permanent": true },
+    { "source": "/yoga-classes", "destination": "/pages/yoga-classes", "permanent": true },
+    { "source": "/categories", "destination": "/pages/shop-categories", "permanent": true },
+    { "source": "/collections", "destination": "/pages/shop-categories", "permanent": false },
+    { "source": "/products", "destination": "/collections/all", "permanent": true },
+    { "source": "/shop", "destination": "/collections/all", "permanent": true },
+    { "source": "/blogs", "destination": "/blogs/aathi-journal", "permanent": true },
+    { "source": "/blog", "destination": "/blogs/aathi-journal", "permanent": true },
+    { "source": "/blogs/news/:slug", "destination": "/blogs/aathi-journal/:slug", "permanent": true },
+    { "source": "/login", "destination": "/account/login", "permanent": true },
+    { "source": "/register", "destination": "/account/register", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/((?!api/|assets/|data/).*)", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/data/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "X-Robots-Tag", "value": "noindex, follow" }
+      ]
+    }
+  ]
+}

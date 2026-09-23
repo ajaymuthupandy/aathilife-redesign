@@ -1,0 +1,765 @@
+{
+ "categories": {
+  "accessories": {
+   "src": "/assets/categories/accessories.webp",
+   "w": 900,
+   "h": 1599
+  },
+  "amethyst": {
+   "src": "/assets/categories/amethyst.webp",
+   "w": 900,
+   "h": 1200
+  },
+  "meshaaries": {
+   "src": "/assets/categories/meshaaries.webp",
+   "w": 900,
+   "h": 900
+  },
+  "anklets": {
+   "src": "/assets/categories/anklets.webp",
+   "w": 582,
+   "h": 680
+  },
+  "auspicious-collections": {
+   "src": "/assets/categories/auspicious-collections.webp",
+   "w": 800,
+   "h": 1067
+  },
+  "kumbha-aquarius": {
+   "src": "/assets/categories/kumbha-aquarius.webp",
+   "w": 900,
+   "h": 900
+  },
+  "bangles": {
+   "src": "/assets/categories/bangles.webp",
+   "w": 720,
+   "h": 1280
+  },
+  "bracelet": {
+   "src": "/assets/categories/bracelet.webp",
+   "w": 900,
+   "h": 1027
+  },
+  "katakacancer": {
+   "src": "/assets/categories/katakacancer.webp",
+   "w": 512,
+   "h": 512
+  },
+  "makara-capricorn": {
+   "src": "/assets/categories/makara-capricorn.webp",
+   "w": 900,
+   "h": 900
+  },
+  "car-dashboard-collections": {
+   "src": "/assets/categories/car-dashboard-collections.webp",
+   "w": 900,
+   "h": 600
+  },
+  "children": {
+   "src": "/assets/categories/children.webp",
+   "w": 900,
+   "h": 720
+  },
+  "combo-bracelets": {
+   "src": "/assets/categories/combo-bracelets.webp",
+   "w": 576,
+   "h": 1024
+  },
+  "copper": {
+   "src": "/assets/categories/copper.webp",
+   "w": 900,
+   "h": 600
+  },
+  "citrine": {
+   "src": "/assets/categories/citrine.webp",
+   "w": 800,
+   "h": 1421
+  },
+  "cot": {
+   "src": "/assets/categories/cot.webp",
+   "w": 576,
+   "h": 1024
+  },
+  "devadaru": {
+   "src": "/assets/categories/devadaru.webp",
+   "w": 708,
+   "h": 852
+  },
+  "pendant": {
+   "src": "/assets/categories/pendant.webp",
+   "w": 347,
+   "h": 390
+  },
+  "door-hangings": {
+   "src": "/assets/categories/door-hangings.webp",
+   "w": 720,
+   "h": 1280
+  },
+  "education": {
+   "src": "/assets/categories/education.webp",
+   "w": 800,
+   "h": 1422
+  },
+  "essentials": {
+   "src": "/assets/categories/essentials.webp",
+   "w": 900,
+   "h": 1200
+  },
+  "footcare-products": {
+   "src": "/assets/categories/footcare-products.webp",
+   "w": 900,
+   "h": 1200
+  },
+  "mithunagemini": {
+   "src": "/assets/categories/mithunagemini.webp",
+   "w": 512,
+   "h": 512
+  },
+  "evil-eye": {
+   "src": "/assets/categories/evil-eye.webp",
+   "w": 437,
+   "h": 507
+  },
+  "gemstone-bracelet": {
+   "src": "/assets/categories/gemstone-bracelet.webp",
+   "w": 900,
+   "h": 1027
+  },
+  "gemstone-mala": {
+   "src": "/assets/categories/gemstone-mala.webp",
+   "w": 622,
+   "h": 810
+  },
+  "german-silver": {
+   "src": "/assets/categories/german-silver.webp",
+   "w": 900,
+   "h": 1200
+  },
+  "gold-plated": {
+   "src": "/assets/categories/gold-plated.webp",
+   "w": 900,
+   "h": 1200
+  },
+  "green-aventurine": {
+   "src": "/assets/categories/green-aventurine.webp",
+   "w": 600,
+   "h": 1067
+  },
+  "green-jade": {
+   "src": "/assets/categories/green-jade.webp",
+   "w": 800,
+   "h": 1421
+  },
+  "god-idols": {
+   "src": "/assets/categories/god-idols.webp",
+   "w": 800,
+   "h": 989
+  },
+  "karungali": {
+   "src": "/assets/categories/karungali.webp",
+   "w": 900,
+   "h": 1200
+  },
+  "simha-leo": {
+   "src": "/assets/categories/simha-leo.webp",
+   "w": 512,
+   "h": 512
+  },
+  "tula-libra": {
+   "src": "/assets/categories/tula-libra.webp",
+   "w": 900,
+   "h": 986
+  },
+  "mala": {
+   "src": "/assets/categories/mala.webp",
+   "w": 900,
+   "h": 1599
+  },
+  "mats": {
+   "src": "/assets/categories/mats.webp",
+   "w": 900,
+   "h": 1600
+  },
+  "men": {
+   "src": "/assets/categories/men.webp",
+   "w": 900,
+   "h": 900
+  },
+  "money-magnet": {
+   "src": "/assets/categories/money-magnet.webp",
+   "w": 900,
+   "h": 600
+  },
+  "moonstone": {
+   "src": "/assets/categories/moonstone.webp",
+   "w": 576,
+   "h": 1024
+  },
+  "others-gemstones": {
+   "src": "/assets/categories/others-gemstones.webp",
+   "w": 800,
+   "h": 1421
+  },
+  "navratna": {
+   "src": "/assets/categories/navratna.webp",
+   "w": 800,
+   "h": 1421
+  },
+  "panchaloha-impon": {
+   "src": "/assets/categories/panchaloha-impon.webp",
+   "w": 414,
+   "h": 357
+  },
+  "meena-pisces": {
+   "src": "/assets/categories/meena-pisces.webp",
+   "w": 900,
+   "h": 720
+  },
+  "precious-stones": {
+   "src": "/assets/categories/precious-stones.webp",
+   "w": 900,
+   "h": 1600
+  },
+  "pyrite": {
+   "src": "/assets/categories/pyrite.webp",
+   "w": 800,
+   "h": 1421
+  },
+  "pyramids": {
+   "src": "/assets/categories/pyramids.webp",
+   "w": 900,
+   "h": 1599
+  },
+  "red-sandalwood": {
+   "src": "/assets/categories/red-sandalwood.webp",
+   "w": 900,
+   "h": 1200
+  },
+  "rings": {
+   "src": "/assets/categories/rings.webp",
+   "w": 300,
+   "h": 300
+  },
+  "rose-quartz": {
+   "src": "/assets/categories/rose-quartz.webp",
+   "w": 720,
+   "h": 1280
+  },
+  "rudraksham": {
+   "src": "/assets/categories/rudraksham.webp",
+   "w": 900,
+   "h": 1200
+  },
+  "sabarimala-season-essentials": {
+   "src": "/assets/categories/sabarimala-season-essentials.webp",
+   "w": 860,
+   "h": 1152
+  },
+  "dhanusu-sagittarius": {
+   "src": "/assets/categories/dhanusu-sagittarius.webp",
+   "w": 900,
+   "h": 900
+  },
+  "vrischika-scorpio": {
+   "src": "/assets/categories/vrischika-scorpio.webp",
+   "w": 900,
+   "h": 900
+  },
+  "seven-chakra": {
+   "src": "/assets/categories/seven-chakra.webp",
+   "w": 800,
+   "h": 1421
+  },
+  "shivalingam": {
+   "src": "/assets/categories/shivalingam.webp",
+   "w": 900,
+   "h": 600
+  },
+  "shorts": {
+   "src": "/assets/categories/shorts.webp",
+   "w": 900,
+   "h": 1200
+  },
+  "silver-925": {
+   "src": "/assets/categories/silver-925.webp",
+   "w": 805,
+   "h": 1264
+  },
+  "spatikam": {
+   "src": "/assets/categories/spatikam.webp",
+   "w": 682,
+   "h": 736
+  },
+  "special-mala": {
+   "src": "/assets/categories/special-mala.webp",
+   "w": 618,
+   "h": 778
+  },
+  "statues": {
+   "src": "/assets/categories/statues.webp",
+   "w": 900,
+   "h": 600
+  },
+  "rishabhataurus": {
+   "src": "/assets/categories/rishabhataurus.webp",
+   "w": 900,
+   "h": 900
+  },
+  "tiger-eye": {
+   "src": "/assets/categories/tiger-eye.webp",
+   "w": 800,
+   "h": 1421
+  },
+  "tulasi": {
+   "src": "/assets/categories/tulasi.webp",
+   "w": 900,
+   "h": 600
+  },
+  "turquoise": {
+   "src": "/assets/categories/turquoise.webp",
+   "w": 900,
+   "h": 1200
+  },
+  "veshti-dhoti": {
+   "src": "/assets/categories/veshti-dhoti.webp",
+   "w": 900,
+   "h": 1599
+  },
+  "kanya-virgo": {
+   "src": "/assets/categories/kanya-virgo.webp",
+   "w": 512,
+   "h": 512
+  },
+  "water-bottles": {
+   "src": "/assets/categories/water-bottles.webp",
+   "w": 862,
+   "h": 975
+  },
+  "white-sandalwood": {
+   "src": "/assets/categories/white-sandalwood.webp",
+   "w": 900,
+   "h": 1200
+  },
+  "women": {
+   "src": "/assets/categories/women.webp",
+   "w": 900,
+   "h": 1200
+  },
+  "zodiac": {
+   "src": "/assets/categories/zodiac.webp",
+   "w": 633,
+   "h": 742
+  },
+  "12-zodiac-bracelets": {
+   "src": "/assets/categories/12-zodiac-bracelets.webp",
+   "w": 633,
+   "h": 742
+  }
+ },
+ "zodiac": {
+  "meshaaries": {
+   "src": "/assets/zodiac/meshaaries.webp",
+   "w": 700,
+   "h": 700
+  },
+  "kumbha-aquarius": {
+   "src": "/assets/zodiac/kumbha-aquarius.webp",
+   "w": 700,
+   "h": 700
+  },
+  "katakacancer": {
+   "src": "/assets/zodiac/katakacancer.webp",
+   "w": 512,
+   "h": 512
+  },
+  "makara-capricorn": {
+   "src": "/assets/zodiac/makara-capricorn.webp",
+   "w": 700,
+   "h": 700
+  },
+  "simha-leo": {
+   "src": "/assets/zodiac/simha-leo.webp",
+   "w": 512,
+   "h": 512
+  },
+  "mithunagemini": {
+   "src": "/assets/zodiac/mithunagemini.webp",
+   "w": 512,
+   "h": 512
+  },
+  "tula-libra": {
+   "src": "/assets/zodiac/tula-libra.webp",
+   "w": 700,
+   "h": 767
+  },
+  "vrischika-scorpio": {
+   "src": "/assets/zodiac/vrischika-scorpio.webp",
+   "w": 700,
+   "h": 700
+  },
+  "dhanusu-sagittarius": {
+   "src": "/assets/zodiac/dhanusu-sagittarius.webp",
+   "w": 700,
+   "h": 700
+  },
+  "meena-pisces": {
+   "src": "/assets/zodiac/meena-pisces.webp",
+   "w": 700,
+   "h": 560
+  },
+  "rishabhataurus": {
+   "src": "/assets/zodiac/rishabhataurus.webp",
+   "w": 700,
+   "h": 700
+  },
+  "kanya-virgo": {
+   "src": "/assets/zodiac/kanya-virgo.webp",
+   "w": 512,
+   "h": 512
+  }
+ },
+ "blog": {
+  "herbal-hair-oil": {
+   "src": "/assets/blog/herbal-hair-oil.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "natural-rudraksham": {
+   "src": "/assets/blog/natural-rudraksham.webp",
+   "w": 1254,
+   "h": 1254
+  },
+  "spatikam": {
+   "src": "/assets/blog/spatikam.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "karungali-mala": {
+   "src": "/assets/blog/karungali-mala.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "honey": {
+   "src": "/assets/blog/honey.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "palm-tree-cot": {
+   "src": "/assets/blog/palm-tree-cot.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "aaraa-perfume": {
+   "src": "/assets/blog/aaraa-perfume.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "green-jade-shivalingam": {
+   "src": "/assets/blog/green-jade-shivalingam.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "herbal-tooth-powder": {
+   "src": "/assets/blog/herbal-tooth-powder.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "copper-teak-wood-water-bottles": {
+   "src": "/assets/blog/copper-teak-wood-water-bottles.webp",
+   "w": 1280,
+   "h": 1280
+  },
+  "red-sandalwood": {
+   "src": "/assets/blog/red-sandalwood.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "making-of-the-aathilife-karungali-mala": {
+   "src": "/assets/blog/making-of-the-aathilife-karungali-mala.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "how-to-use-our-spiritual-mala-ornaments": {
+   "src": "/assets/blog/how-to-use-our-spiritual-mala-ornaments.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "pure-cotton-yoga-mat": {
+   "src": "/assets/blog/pure-cotton-yoga-mat.webp",
+   "w": 1280,
+   "h": 1280
+  },
+  "shaligram": {
+   "src": "/assets/blog/shaligram.webp",
+   "w": 1280,
+   "h": 1280
+  },
+  "amethyst-gemstone": {
+   "src": "/assets/blog/amethyst-gemstone.webp",
+   "w": 1280,
+   "h": 1280
+  },
+  "aathi-life-herbal-oils": {
+   "src": "/assets/blog/aathi-life-herbal-oils.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "how-to-choose-your-sacred-mat": {
+   "src": "/assets/blog/how-to-choose-your-sacred-mat.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "dharba-grass-mats": {
+   "src": "/assets/blog/dharba-grass-mats.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "our-special-packing-benefits": {
+   "src": "/assets/blog/our-special-packing-benefits.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "traditional-panchakavya-diya": {
+   "src": "/assets/blog/traditional-panchakavya-diya.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "natural-glowing-meditation-shivalingam": {
+   "src": "/assets/blog/natural-glowing-meditation-shivalingam.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "spiritual-products-gemstones-for-everyday-well-being": {
+   "src": "/assets/blog/spiritual-products-gemstones-for-everyday-well-being.webp",
+   "w": 1254,
+   "h": 1254
+  },
+  "aathi-life-money-magnet-collections": {
+   "src": "/assets/blog/aathi-life-money-magnet-collections.webp",
+   "w": 1254,
+   "h": 1254
+  },
+  "perfect-gemstone-and-spiritual-gifts-for-every-occasion": {
+   "src": "/assets/blog/perfect-gemstone-and-spiritual-gifts-for-every-occasion.webp",
+   "w": 1254,
+   "h": 1254
+  }
+ },
+ "story": {
+  "rudraksha-field": {
+   "src": "/assets/story/rudraksha-field.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  "rudraksha-bracelet": {
+   "src": "/assets/story/rudraksha-bracelet.webp",
+   "w": 1400,
+   "h": 1866
+  },
+  "karungali": {
+   "src": "/assets/story/karungali.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  "rudraksha-single": {
+   "src": "/assets/story/rudraksha-single.webp",
+   "w": 1196,
+   "h": 2560
+  },
+  "red-sandalwood": {
+   "src": "/assets/story/red-sandalwood.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  "rudraksha-mala": {
+   "src": "/assets/story/rudraksha-mala.webp",
+   "w": 550,
+   "h": 838
+  },
+  "spatikam": {
+   "src": "/assets/story/spatikam.webp",
+   "w": 622,
+   "h": 810
+  },
+  "white-sandalwood": {
+   "src": "/assets/story/white-sandalwood.webp",
+   "w": 1200,
+   "h": 1600
+  },
+  "green-jade": {
+   "src": "/assets/story/green-jade.webp",
+   "w": 1400,
+   "h": 1866
+  },
+  "pyrite": {
+   "src": "/assets/story/pyrite.webp",
+   "w": 1027,
+   "h": 787
+  },
+  "karungali-mala": {
+   "src": "/assets/story/karungali-mala.webp",
+   "w": 1400,
+   "h": 2487
+  }
+ },
+ "editorial": {
+  "founder": {
+   "src": "/assets/hero/founder.webp",
+   "w": 800,
+   "h": 1200
+  },
+  "yoga": {
+   "src": "/assets/hero/yoga.webp",
+   "w": 1600,
+   "h": 870
+  },
+  "wellness": {
+   "src": "/assets/hero/wellness.webp",
+   "w": 1024,
+   "h": 585
+  }
+ },
+ "banners": [
+  {
+   "src": "/assets/banners/welcome.webp",
+   "w": 1600,
+   "h": 500,
+   "name": "welcome",
+   "alt": "Welcome to Aathi Life — 1000+ Spiritual Products"
+  },
+  {
+   "src": "/assets/banners/karungali-malai.webp",
+   "w": 1600,
+   "h": 500,
+   "name": "karungali-malai",
+   "alt": "Karungali Maalai — Premium handcrafted yogic malas, available in multiple sacred sizes (4mm–10mm)"
+  },
+  {
+   "src": "/assets/banners/karungali-gemstone.webp",
+   "w": 1600,
+   "h": 500,
+   "name": "karungali-gemstone",
+   "alt": "Karungali and gemstone collections"
+  },
+  {
+   "src": "/assets/banners/zodiac-bracelets.webp",
+   "w": 1600,
+   "h": 500,
+   "name": "zodiac-bracelets",
+   "alt": "Zodiac bracelets"
+  },
+  {
+   "src": "/assets/banners/gift-box.webp",
+   "w": 1600,
+   "h": 500,
+   "name": "gift-box",
+   "alt": "AathiLife gift box"
+  },
+  {
+   "src": "/assets/banners/palm-cot.webp",
+   "w": 1600,
+   "h": 500,
+   "name": "palm-cot",
+   "alt": "Palm tree cot"
+  },
+  {
+   "src": "/assets/banners/seed-balls.webp",
+   "w": 1600,
+   "h": 500,
+   "name": "seed-balls",
+   "alt": "Seed balls"
+  }
+ ],
+ "testimonials": [
+  {
+   "src": "/assets/testimonials/review-01.webp",
+   "w": 720,
+   "h": 1092
+  },
+  {
+   "src": "/assets/testimonials/review-02.webp",
+   "w": 720,
+   "h": 729
+  },
+  {
+   "src": "/assets/testimonials/review-03.webp",
+   "w": 720,
+   "h": 687
+  },
+  {
+   "src": "/assets/testimonials/review-04.webp",
+   "w": 720,
+   "h": 861
+  },
+  {
+   "src": "/assets/testimonials/review-05.webp",
+   "w": 720,
+   "h": 799
+  },
+  {
+   "src": "/assets/testimonials/review-06.webp",
+   "w": 720,
+   "h": 997
+  },
+  {
+   "src": "/assets/testimonials/review-07.webp",
+   "w": 720,
+   "h": 749
+  },
+  {
+   "src": "/assets/testimonials/review-08.webp",
+   "w": 720,
+   "h": 664
+  },
+  {
+   "src": "/assets/testimonials/review-09.webp",
+   "w": 720,
+   "h": 1110
+  },
+  {
+   "src": "/assets/testimonials/review-10.webp",
+   "w": 720,
+   "h": 655
+  },
+  {
+   "src": "/assets/testimonials/review-11.webp",
+   "w": 720,
+   "h": 970
+  },
+  {
+   "src": "/assets/testimonials/review-12.webp",
+   "w": 720,
+   "h": 1194
+  },
+  {
+   "src": "/assets/testimonials/review-13.webp",
+   "w": 720,
+   "h": 964
+  },
+  {
+   "src": "/assets/testimonials/review-14.webp",
+   "w": 720,
+   "h": 865
+  },
+  {
+   "src": "/assets/testimonials/review-15.webp",
+   "w": 720,
+   "h": 653
+  },
+  {
+   "src": "/assets/testimonials/review-16.webp",
+   "w": 720,
+   "h": 1038
+  },
+  {
+   "src": "/assets/testimonials/review-17.webp",
+   "w": 720,
+   "h": 570
+  }
+ ],
+ "logo": {
+  "src": "/assets/logo/aathilife-emblem.png",
+  "w": 500,
+  "h": 500
+ }
+}
