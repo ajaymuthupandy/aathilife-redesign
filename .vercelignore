@@ -1,0 +1,5 @@
+_scrape
+dist
+node_modules
+.vercel-cli
+.env*

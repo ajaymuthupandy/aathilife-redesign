@@ -5,3 +5,4 @@ _scrape
 *.log
 .env
 .env.local
+.vercel-cli
