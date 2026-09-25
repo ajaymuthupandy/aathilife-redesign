@@ -2,7 +2,7 @@
 /**
  * Asset sync — stores AathiLife's original brand, editorial, category, journal
  * and testimonial imagery locally under public/assets as optimised WebP, and
- * writes src/data/generated/assets.json (dimensions for layout-stable <img>).
+ * writes data/assets.json (dimensions for layout-stable images).
  *
  * Product photography is intentionally NOT copied: it is served from the
  * store's own Shopify image CDN (responsive widths, WebP/AVIF negotiation)
@@ -13,8 +13,8 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = path.resolve('public/assets');
-const catalog = JSON.parse(await fs.readFile('public/data/catalog.json', 'utf8'));
-const journal = JSON.parse(await fs.readFile('public/data/journal.json', 'utf8'));
+const catalog = JSON.parse(await fs.readFile('data/catalog.json', 'utf8'));
+const journal = JSON.parse(await fs.readFile('data/journal.json', 'utf8'));
 const FILES = 'https://cdn.shopify.com/s/files/1/0997/4870/8632/files/';
 const SHOP = 'https://aathilife.com/cdn/shop/';
 const productImage = (handle, n = 0) => {
@@ -139,8 +139,7 @@ await pool(Object.entries(story), 6, async ([k, url]) => {
   if (a) manifest.story[k] = a;
 });
 
-await fs.mkdir('src/data/generated', { recursive: true });
-await fs.writeFile('src/data/generated/assets.json', JSON.stringify(manifest, null, 1));
+await fs.writeFile('data/assets.json', JSON.stringify(manifest, null, 1));
 await fs.writeFile('public/assets/MISSING.txt', missing.length ? missing.join('\n') + '\n' : 'None — every referenced original asset was retrieved.\n');
 console.log(`✓ assets: ${Object.keys(manifest.categories).length} categories, ${Object.keys(manifest.zodiac).length} zodiac, ${Object.keys(manifest.blog).length} blog, ${manifest.banners.length} banners, ${manifest.testimonials.length} testimonials, ${Object.keys(manifest.story).length} story`);
 if (missing.length) console.warn('  missing:\n  ' + missing.join('\n  '));

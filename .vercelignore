@@ -1,5 +1,5 @@
-_scrape
-dist
-node_modules
 .vercel-cli
 .env*
+_scrape
+node_modules
+.next

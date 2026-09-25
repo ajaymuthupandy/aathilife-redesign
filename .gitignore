@@ -1,11 +1,11 @@
 node_modules
-dist
+.next
+out
 _scrape
 .vercel
+.vercel-cli
 *.log
 .env
 .env.local
-.vercel-cli
-
-.vercel
-.env*
+*.tsbuildinfo
+next-env.d.ts

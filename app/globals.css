@@ -1,0 +1,337 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   AathiLife design system — natural paper, forest, moss, wood,
+   stone and a restrained antique gold.
+   Text colours are tuned for WCAG AA on paper and on forest.
+   ============================================================ */
+
+@custom-variant on-dark (&:where(.on-dark, .on-dark *));
+@custom-variant no-hover (@media (hover: none));
+@custom-variant motion-on (@media (prefers-reduced-motion: no-preference));
+
+@theme {
+  /* palette */
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-paper: #f4efe5;
+  --color-paper-2: #ece4d5;
+  --color-stone: #e2d8c6;
+  --color-sand: #cdb892;
+  --color-sandalwood: #b89a6c;
+  --color-wood: #5d4330;
+  --color-wood-deep: #3a2a1e;
+  --color-forest: #1f3326;
+  --color-forest-2: #2a4232;
+  --color-forest-deep: #142019;
+  --color-moss: #56603f;
+  --color-gold: #a3824f; /* decorative: rules, fills, icons */
+  --color-gold-ink: #7a5b2c; /* gold text on paper (AA) */
+  --color-gold-soft: #c9ae7c; /* gold text on forest (AA) */
+  --color-ink: #1a221c;
+  --color-ink-2: #3c4a3f;
+  --color-muted: #555b51; /* secondary text (6:1 on paper) */
+  --color-muted-2: #62675d; /* tertiary text (5:1 on paper) */
+  --color-line: rgb(26 34 28 / 0.14);
+  --color-line-strong: rgb(26 34 28 / 0.28);
+  --color-line-light: rgb(244 239 229 / 0.18);
+  --color-on-dark: #f1ebdf;
+  --color-on-dark-muted: #c2c6ba;
+  --color-danger: #9a3b2c;
+  --color-success: #3f6b47;
+
+  /* type */
+  --font-display: var(--font-cormorant), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --text-2xs: 0.6875rem; /* 11 — tiny meta only */
+  --text-2xs--line-height: 1.4;
+  --text-xs: 0.75rem; /* 12 — labels, eyebrows, buttons */
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem; /* 14 */
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem; /* 16 */
+  --text-base--line-height: 1.7;
+  --text-md: 1.0625rem; /* 17 */
+  --text-md--line-height: 1.75;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+  --text-h4: clamp(1.4rem, 1.15rem + 0.8vw, 1.8rem);
+  --text-h4--line-height: 1.15;
+  --text-h3: clamp(1.8rem, 1.35rem + 1.5vw, 2.6rem);
+  --text-h3--line-height: 1.08;
+  --text-h2: clamp(2.35rem, 1.5rem + 3vw, 4.25rem);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h1: clamp(2.6rem, 1.6rem + 4.4vw, 6rem);
+  --text-h1--line-height: 0.98;
+  --text-h1--letter-spacing: -0.025em;
+  --text-display: clamp(3.2rem, 1.4rem + 7.6vw, 9.5rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.03em;
+
+  --tracking-label: 0.16em;
+  --tracking-eyebrow: 0.2em;
+
+  /* layout */
+  --breakpoint-xs: 30rem;
+  --breakpoint-nav: 77.5rem;
+  --spacing-gutter: clamp(16px, 4.2vw, 64px);
+  /* applied to both edges of a section, so adjacent sections see twice this */
+  --spacing-section: clamp(64px, 7.5vw, 120px);
+  --spacing-section-tight: clamp(44px, 5vw, 80px);
+  --spacing-header: 72px;
+  --container-page: 1440px;
+  --container-prose: 760px;
+
+  /* shape */
+  --radius-sm: 6px;
+  --radius-card: 12px;
+  --radius-panel: 20px;
+  --radius-arch: 999px 999px 14px 14px;
+
+  --shadow-soft: 0 1px 2px rgb(26 34 28 / 0.05), 0 12px 40px -18px rgb(26 34 28 / 0.28);
+  --shadow-lift: 0 30px 80px -30px rgb(20 32 25 / 0.45);
+
+  /* motion */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-silk: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-scrollcue: scrollcue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @keyframes shimmer {
+    to {
+      background-position: -150% 0;
+    }
+  }
+  @keyframes scrollcue {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    50% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    51% {
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+}
+
+@media (max-width: 1023.98px) {
+  :root {
+    --spacing-header: 62px;
+  }
+}
+
+/* ---------- layout utilities ---------- */
+@utility wrap {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+/* horizontal scrollers aligned to the page container */
+@utility rail-pad {
+  padding-inline: max(var(--spacing-gutter), calc((100vw - var(--container-page)) / 2 + var(--spacing-gutter)));
+  scroll-padding-inline: max(var(--spacing-gutter), calc((100vw - var(--container-page)) / 2 + var(--spacing-gutter)));
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility bleed {
+  margin-inline: calc(var(--spacing-gutter) * -1);
+  padding-inline: var(--spacing-gutter);
+  scroll-padding-inline: var(--spacing-gutter);
+}
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@utility img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--spacing-header) + 16px);
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  body.is-locked {
+    overflow: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-on-dark);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold-soft);
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+  /* SplitText line masks */
+  .split-line {
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+}
+
+/* ---------- motion pre-states ----------
+   Reveal targets are hidden before first paint (html.js is set by an inline
+   script) so GSAP can reveal them without a flash of visible content. If GSAP
+   never initialises, the fallback animation shows everything after 2.5s.
+   html.motion-ready is set once the reveal system is running. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.motion-ready) :is([data-reveal], [data-stagger] > *, [data-reveal-text], [data-hero-fade]) {
+    opacity: 0;
+    animation: reveal-fallback 0.6s ease 2.5s forwards;
+  }
+}
+/* the pinned home hero: if the mobile URL bar collapses mid-pin, the strip it
+   uncovers shows forest instead of paper */
+.pin-spacer:has(> [data-hero-pin]) {
+  background: var(--color-forest-deep);
+}
+@keyframes reveal-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- rich text from the store (descriptions, articles, policies) ---------- */
+@layer components {
+  .prose {
+    font-size: var(--text-base);
+    line-height: 1.8;
+    color: var(--color-ink-2);
+    overflow-wrap: anywhere;
+  }
+  .prose > * + * {
+    margin-top: 1em;
+  }
+  .prose :where(h1, h2, h3, h4) {
+    color: var(--color-ink);
+    margin-top: 1.6em;
+    line-height: 1.15;
+    font-weight: 600;
+  }
+  .prose :where(h1, h2) {
+    font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+  }
+  .prose h3 {
+    font-size: 1.5rem;
+  }
+  .prose h4 {
+    font-size: 1.25rem;
+  }
+  .prose :where(ul, ol) {
+    padding-left: 1.2em;
+  }
+  .prose ul {
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li + li {
+    margin-top: 0.35em;
+  }
+  .prose li::marker {
+    color: var(--color-gold);
+  }
+  .prose a {
+    color: var(--color-forest);
+    text-decoration: underline;
+    text-decoration-color: var(--color-sandalwood);
+    text-underline-offset: 3px;
+  }
+  .prose a:hover {
+    text-decoration-color: var(--color-forest);
+  }
+  .prose :where(strong, b) {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .prose img {
+    border-radius: var(--radius-card);
+    margin-block: 1.5em;
+    height: auto;
+  }
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    display: block;
+    overflow-x: auto;
+  }
+  .prose :where(td, th) {
+    border-bottom: 1px solid var(--color-line);
+    padding: 10px 12px 10px 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose hr {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    margin-block: 2em;
+  }
+}

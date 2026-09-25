@@ -6,7 +6,7 @@
  * unauthenticated storefront endpoints (products.json, collections.json,
  * collection product lists, the journal Atom feed and policy pages).
  *
- * Output (public/data):
+ * Output (data/ — read at build time by lib/catalog/server.ts):
  *   catalog.json            product summaries + collections (with ordered membership)
  *   products/<handle>.json  full product detail (description, variants, gallery)
  *   journal.json            Aathi Journal articles
@@ -19,7 +19,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const STORE = process.env.SHOPIFY_STORE_URL || 'https://aathilife.com';
-const OUT = path.resolve('public/data');
+const OUT = path.resolve('data');
 const SOFT = process.argv.includes('--soft');
 const UA = 'Mozilla/5.0 (compatible; AathiLifeRedesignSync/1.0)';
 
