@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { assets } from '@/lib/assets';
+import { EMBLEM_SMALL } from '@/lib/local-image';
 import { cn } from '@/lib/cn';
 
 /**
@@ -12,7 +13,7 @@ export function Logo({ light, className, onClick }: { light?: boolean; className
   return (
     <Link href="/" aria-label="AathiLife — home" onClick={onClick} className={cn('inline-flex flex-none items-center gap-2.5', className)}>
       <Image
-        src={logo.src}
+        src={EMBLEM_SMALL}
         width={logo.w}
         height={logo.h}
         alt=""

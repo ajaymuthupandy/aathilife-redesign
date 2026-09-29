@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useRef } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import { home } from '@/content/copy';
 import { assets } from '@/lib/assets';
 import { pad2 } from '@/lib/format';
@@ -11,11 +11,13 @@ import { Arrow, buttonClass } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/primitives';
 
 const steps = home.rudraksha.steps;
+/** Scroll length of each chapter on desktop, in viewport heights (the sticky stage itself adds one more). */
+const STEP_VH = 70;
 const titleClass = 'font-display text-[clamp(3rem,1.6rem+3.8vw,6.4rem)] leading-[0.9] font-normal tracking-[-0.03em]';
 
 /**
  * Pinned Rudraksha storytelling (featured spiritual product).
- * Desktop: the stage pins while scroll scrubs through four chapters — each
+ * Desktop: the stage holds (sticky) while scroll scrubs through four chapters — each
  * image wipes away to reveal the next, the arch slowly scales and the
  * copy transitions. Mobile / reduced motion: an unpinned stacked sequence.
  */
@@ -23,9 +25,8 @@ export function RudrakshaStory() {
   const ref = useRef<HTMLElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
   usePinnedSection(ref, {
-    trigger: '[data-pin-wrap]',
-    pin: '[data-pin]',
-    end: `+=${steps.length * 90}%`,
+    holder: '[data-pin-wrap]',
+    stage: '[data-pin]',
     build: (tl) => {
       const imgs = gsap.utils.toArray<HTMLElement>('[data-story-img]');
       const copies = gsap.utils.toArray<HTMLElement>('[data-story-step]');
@@ -52,7 +53,7 @@ export function RudrakshaStory() {
       });
     },
   });
-  // after the pin exists, so later triggers measure with its spacing
+  // after the story timeline exists, so later triggers are ordered after it
   useReveals(ref);
 
   return (
@@ -64,10 +65,14 @@ export function RudrakshaStory() {
         </h2>
       </div>
 
-      {/* Desktop: pinned sequence. The stage is centred in a full-height pin, so
-          the top of the pin is empty; tuck it under the heading to avoid a gap. */}
-      <div data-pin-wrap className="hidden motion-safe:lg:-mt-[7vh] motion-safe:lg:block">
-        <div data-pin className="flex h-screen items-center overflow-hidden">
+      {/* Desktop: sticky sequence. The stage is centred in a full-height sticky frame,
+          so the top of it is empty; tuck it under the heading to avoid a gap. */}
+      <div
+        data-pin-wrap
+        className="hidden motion-safe:lg:-mt-[7vh] motion-safe:lg:block motion-safe:lg:h-(--story-h)"
+        style={{ '--story-h': `${100 + steps.length * STEP_VH}vh` } as CSSProperties}
+      >
+        <div data-pin className="sticky top-0 flex h-screen items-center overflow-hidden">
           <div className="wrap grid grid-cols-[minmax(300px,520px)_minmax(300px,440px)] items-center justify-center gap-[clamp(48px,8vw,140px)]">
             <div data-stage className="relative aspect-[3/4.1] h-[min(70vh,720px)] max-w-full justify-self-end overflow-hidden rounded-arch shadow-[0_50px_120px_-40px_rgb(0_0_0/0.6)] will-change-transform">
               {steps.map((s, i) => {

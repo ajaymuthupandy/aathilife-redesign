@@ -1,0 +1,320 @@
+[
+  {
+    "vp": "desktop",
+    "name": "load /",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "desktop",
+    "name": "load /collections/all",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "desktop",
+    "name": "load /collections/karungali",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "desktop",
+    "name": "load /collections/lord-shiva",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "desktop",
+    "name": "load /collections/divine-collections",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "desktop",
+    "name": "load /pages/shop-categories",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "desktop",
+    "name": "load /pages/about",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "desktop",
+    "name": "load /pages/faqs",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "desktop",
+    "name": "load /blogs/aathi-journal",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "desktop",
+    "name": "load /search?q=karungali",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "desktop",
+    "name": "load /cart",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "desktop",
+    "name": "product page from Lord Shiva collection",
+    "pass": true,
+    "detail": "/products/karungali-german-silver-mala-with-om-damaru-dollar-8mm"
+  },
+  {
+    "vp": "desktop",
+    "name": "primary nav links",
+    "pass": true,
+    "detail": "HOME | CATEGORIES | PRODUCTS | BLOGS | YOGA CLASSES | FAQS | ABOUT | SUPPORT | CONTACT"
+  },
+  {
+    "vp": "desktop",
+    "name": "mega menu opens and lists Divine Collections group",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "vp": "desktop",
+    "name": "search overlay returns products for \"rudraksha\"",
+    "pass": true,
+    "detail": "8 product links"
+  },
+  {
+    "vp": "desktop",
+    "name": "add to cart from product card",
+    "pass": true,
+    "detail": "Cart, 1 items"
+  },
+  {
+    "vp": "desktop",
+    "name": "no console errors during flows",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "vp": "desktop",
+    "name": "reduced motion: no sticky/extra scroll, reveals visible",
+    "pass": true,
+    "detail": "{\"heroPos\":\"relative\",\"holderExtra\":0,\"hidden\":0,\"height\":20449}"
+  },
+  {
+    "vp": "tablet",
+    "name": "load /",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "tablet",
+    "name": "load /collections/all",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "tablet",
+    "name": "load /collections/karungali",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "tablet",
+    "name": "load /collections/lord-shiva",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "tablet",
+    "name": "load /collections/divine-collections",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "tablet",
+    "name": "load /pages/shop-categories",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "tablet",
+    "name": "load /pages/about",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "tablet",
+    "name": "load /pages/faqs",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "tablet",
+    "name": "load /blogs/aathi-journal",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "tablet",
+    "name": "load /search?q=karungali",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "tablet",
+    "name": "load /cart",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "tablet",
+    "name": "product page from Lord Shiva collection",
+    "pass": true,
+    "detail": "/products/karungali-german-silver-mala-with-om-damaru-dollar-8mm"
+  },
+  {
+    "vp": "tablet",
+    "name": "mobile menu opens",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "vp": "tablet",
+    "name": "search overlay returns products for \"rudraksha\"",
+    "pass": true,
+    "detail": "8 product links"
+  },
+  {
+    "vp": "tablet",
+    "name": "add to cart from product card",
+    "pass": true,
+    "detail": "Cart, 1 items"
+  },
+  {
+    "vp": "tablet",
+    "name": "no console errors during flows",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "vp": "tablet",
+    "name": "reduced motion: no sticky/extra scroll, reveals visible",
+    "pass": true,
+    "detail": "{\"heroPos\":\"relative\",\"holderExtra\":0,\"hidden\":0,\"height\":20832}"
+  },
+  {
+    "vp": "mobile",
+    "name": "load /",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "mobile",
+    "name": "load /collections/all",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "mobile",
+    "name": "load /collections/karungali",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "mobile",
+    "name": "load /collections/lord-shiva",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "mobile",
+    "name": "load /collections/divine-collections",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "mobile",
+    "name": "load /pages/shop-categories",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "mobile",
+    "name": "load /pages/about",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "mobile",
+    "name": "load /pages/faqs",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "mobile",
+    "name": "load /blogs/aathi-journal",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "mobile",
+    "name": "load /search?q=karungali",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "mobile",
+    "name": "load /cart",
+    "pass": true,
+    "detail": "status 200, overflow 0px"
+  },
+  {
+    "vp": "mobile",
+    "name": "product page from Lord Shiva collection",
+    "pass": true,
+    "detail": "/products/karungali-german-silver-mala-with-om-damaru-dollar-8mm"
+  },
+  {
+    "vp": "mobile",
+    "name": "mobile menu opens",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "vp": "mobile",
+    "name": "search overlay returns products for \"rudraksha\"",
+    "pass": true,
+    "detail": "8 product links"
+  },
+  {
+    "vp": "mobile",
+    "name": "add to cart from product card",
+    "pass": true,
+    "detail": "Cart, 1 items"
+  },
+  {
+    "vp": "mobile",
+    "name": "no console errors during flows",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "vp": "mobile",
+    "name": "reduced motion: no sticky/extra scroll, reveals visible",
+    "pass": true,
+    "detail": "{\"heroPos\":\"relative\",\"holderExtra\":0,\"hidden\":0,\"height\":22123}"
+  },
+  {
+    "vp": "desktop",
+    "name": "home internal links resolve (132 unique)",
+    "pass": true,
+    "detail": ""
+  }
+]

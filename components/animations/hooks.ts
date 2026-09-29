@@ -125,21 +125,36 @@ export function useReveals(scope: RefObject<HTMLElement | null>, deps: unknown[]
 }
 
 /**
- * Pinned story: pins `pin` for the length of `trigger`, driving `build(tl)`
- * with scrub. Desktop only — small screens get a stacked layout.
+ * Scroll distance (px) over which a `position: sticky; top: 0` stage stays stuck
+ * inside its taller holder.
+ *
+ * Pinned stories use CSS sticky rather than ScrollTrigger's `pin`: pinning swaps
+ * the section between `position: fixed` and in-flow on enter/leave, and every
+ * swap is recorded as a full-viewport layout shift (CLS ≈ 1 per pin). Sticky
+ * offsets are not layout shifts, need no pin-spacer and never jump.
+ */
+export const stickyDistance = (holder: HTMLElement, stage: HTMLElement) => Math.max(1, holder.offsetHeight - stage.offsetHeight);
+
+/**
+ * Sticky story: `holder` is a tall element whose child `stage` is sticky at the
+ * top; scrolling through it scrubs `build(tl)`. The holder's height (set in CSS)
+ * decides how long the story lasts. Desktop only — small screens get a stacked layout.
  */
 export function usePinnedSection(
   scope: RefObject<HTMLElement | null>,
-  opts: { trigger: string; pin: string; end?: string; build: (tl: gsap.core.Timeline) => void },
+  opts: { holder: string; stage: string; build: (tl: gsap.core.Timeline) => void },
   deps: unknown[] = [],
 ) {
   useMotion(
     scope,
     {
       desktop: () => {
+        const holder = scope.current!.querySelector<HTMLElement>(opts.holder);
+        const stage = holder?.querySelector<HTMLElement>(opts.stage);
+        if (!holder || !stage) return;
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: opts.trigger, start: 'top top', end: opts.end || 'bottom bottom', pin: opts.pin, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: holder, start: 'top top', end: () => `+=${stickyDistance(holder, stage)}`, scrub: 0.8, invalidateOnRefresh: true },
         });
         opts.build(tl);
       },
@@ -149,8 +164,10 @@ export function usePinnedSection(
 }
 
 /**
- * Pinned horizontal scroll: vertical scrolling translates `track` sideways.
- * Desktop only — on touch screens the track is a native, snap-aligned scroller.
+ * Sticky horizontal scroll: vertical scrolling translates `track` sideways while
+ * the section (sticky inside its parent) holds still. The parent's height is set
+ * here from the track width. Desktop only — on touch screens the track is a
+ * native, snap-aligned scroller.
  */
 export function useHorizontalScroll(scope: RefObject<HTMLElement | null>, opts: { track: string; onProgress?: (p: number) => void }, deps: unknown[] = []) {
   useMotion(
@@ -158,19 +175,21 @@ export function useHorizontalScroll(scope: RefObject<HTMLElement | null>, opts: 
     {
       desktop: () => {
         const section = scope.current!;
+        const holder = section.parentElement;
         const track = section.querySelector<HTMLElement>(opts.track);
-        if (!track) return;
+        if (!track || !holder) return;
         const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + parseFloat(getComputedStyle(track).paddingLeft || '0'));
+        const size = () => gsap.set(holder, { height: section.offsetHeight + distance() });
+        size();
+        ScrollTrigger.addEventListener('refreshInit', size);
         const tween = gsap.to(track, {
           x: () => -distance(),
           ease: 'none',
           scrollTrigger: {
-            trigger: section,
+            trigger: holder,
             start: 'top top',
             end: () => `+=${distance()}`,
-            pin: true,
             scrub: 0.9,
-            anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (st) => opts.onProgress?.(st.progress),
           },
@@ -183,6 +202,10 @@ export function useHorizontalScroll(scope: RefObject<HTMLElement | null>, opts: 
             { scale: 1, xPercent: -6, ease: 'none', scrollTrigger: { trigger: img.closest('[data-h-card]'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } },
           );
         });
+        return () => {
+          ScrollTrigger.removeEventListener('refreshInit', size);
+          gsap.set(holder, { clearProps: 'height' });
+        };
       },
     },
     deps,

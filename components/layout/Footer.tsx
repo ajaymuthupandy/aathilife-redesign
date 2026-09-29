@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { footerNav } from '@/content/navigation';
 import { site } from '@/content/site';
 import { assets } from '@/lib/assets';
+import { EMBLEM_SMALL } from '@/lib/local-image';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { Reveal } from '@/components/animations/Reveal';
 import { NewsletterForm } from '@/components/forms/NewsletterForm';
@@ -19,7 +20,7 @@ export function Footer() {
       <Reveal className="wrap">
         <div data-reveal className="flex flex-col items-center gap-4.5 border-b border-line-light pb-[clamp(36px,4vw,52px)] text-center">
           <Link href="/" aria-label="AathiLife — home">
-            <Image src={logo.src} width={logo.w} height={logo.h} alt="" unoptimized className="h-20 w-auto object-contain brightness-0 invert sm:h-24" />
+            <Image src={EMBLEM_SMALL} width={logo.w} height={logo.h} alt="" unoptimized className="h-20 w-auto object-contain brightness-0 invert sm:h-24" />
           </Link>
           <p className="m-0 font-display text-[clamp(1.2rem,1.08rem+0.35vw,1.4rem)] leading-snug">{site.tagline}</p>
           <ul className="flex flex-wrap justify-center gap-2">

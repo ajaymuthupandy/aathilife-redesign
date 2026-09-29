@@ -20,14 +20,14 @@ export interface JourneyItem {
 
 /**
  * Horizontal collection journey. Desktop: vertical scroll drives the track
- * sideways (pinned) while each arch image drifts and settles. Touch and
+ * sideways (sticky) while each arch image drifts and settles. Touch and
  * reduced motion: a native, snap-aligned horizontal scroller.
  */
 export function CollectionJourney({ items }: { items: JourneyItem[] }) {
   const ref = useRef<HTMLElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   useHorizontalScroll(ref, { track: '[data-track]', onProgress: (p) => bar.current && (bar.current.style.transform = `scaleX(${p})`) });
-  // after the pin exists, so reveal triggers measure with its spacing
+  // after the holder is sized, so reveal triggers measure with its height
   useReveals(ref);
   // "All categories" banner: copy rises in as the card arrives (horizontally on desktop)
   useMotion(ref, {
@@ -40,10 +40,10 @@ export function CollectionJourney({ items }: { items: JourneyItem[] }) {
   });
 
   const media = 'h-[min(56vh,460px)] lg:h-[min(52vh,500px)]';
-  // wrapper: GSAP's .pin-spacer must live inside a React-owned node (see Hero)
+  // wrapper: the sticky holder, sized to the track's travel by useHorizontalScroll
   return (
-    <div>
-      <section ref={ref} aria-labelledby="journey-title" className="overflow-hidden bg-paper-2">
+    <div className="bg-paper-2">
+      <section ref={ref} aria-labelledby="journey-title" className="overflow-hidden bg-paper-2 motion-safe:lg:sticky motion-safe:lg:top-0">
         <div className="flex flex-col justify-center gap-[clamp(36px,6vh,64px)] py-[clamp(64px,9vh,110px)] motion-safe:lg:min-h-screen">
           <div className="wrap flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end lg:gap-10">
             <div className="flex flex-col gap-4.5">
@@ -79,7 +79,7 @@ export function CollectionJourney({ items }: { items: JourneyItem[] }) {
               </li>
             ))}
             <li data-h-card data-banner className="w-[80vw] max-w-[360px] flex-none snap-start lg:w-[clamp(300px,27vw,400px)] lg:max-w-none">
-              <Link href="/pages/shop-categories" className={`group relative isolate flex flex-col justify-end overflow-hidden rounded-arch bg-forest-deep ${media}`}>
+              <Link href="/pages/shop-categories" aria-label="All categories — browse every collection" className={`group relative isolate flex flex-col justify-end overflow-hidden rounded-arch bg-forest-deep ${media}`}>
                 <Img src="/assets/story/rudraksha-single.webp" alt="" fill sizes="(max-width: 1023px) 80vw, 28vw" className="-z-20 object-[50%_66%] transition-transform duration-1000 ease-silk group-hover:scale-[1.04]" />
                 <span className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_70%_20%,rgb(196_150_84/0.28),rgb(92_60_32/0.34))] mix-blend-multiply" aria-hidden="true" />
                 <span className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(20_32_25/0.94)_0%,rgb(20_32_25/0.7)_38%,rgb(20_32_25/0.12)_70%,rgb(20_32_25/0)_100%)]" aria-hidden="true" />

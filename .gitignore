@@ -9,3 +9,11 @@ _scrape
 .env.local
 *.tsbuildinfo
 next-env.d.ts
+public/assets/_w
+
+# benchmark artefacts (large, regenerate with benchmark/*.mjs)
+benchmark/screenshots
+benchmark/lighthouse
+benchmark/qa/*.png
+benchmark/*.log
+benchmark/*.py

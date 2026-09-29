@@ -15,7 +15,7 @@ export function Intro() {
   useReveals(ref);
   useMotion(ref, {
     motion: () => {
-      const split = SplitText.create('[data-statement]', { type: 'words' });
+      const split = SplitText.create('[data-statement]', { type: 'words', aria: 'none' }); // words stay readable text: an aria-label is not allowed on <p>
       gsap.fromTo(split.words, { opacity: 0.18 }, { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: '[data-statement]', start: 'top 80%', end: 'bottom 45%', scrub: true } });
       return () => split.revert();
     },

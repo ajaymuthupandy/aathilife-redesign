@@ -4,8 +4,8 @@ import { useRef } from 'react';
 import { home } from '@/content/copy';
 import { site } from '@/content/site';
 import { assets } from '@/lib/assets';
-import { useMotion } from '@/components/animations/hooks';
-import { gsap, ScrollTrigger, EASE, SplitText, markMotionReady } from '@/components/animations/gsap';
+import { stickyDistance, useMotion } from '@/components/animations/hooks';
+import { gsap, ScrollTrigger, EASE, SplitText, markMotionReady, MQ } from '@/components/animations/gsap';
 import { Img } from '@/components/ui/Img';
 import { Arrow, buttonClass } from '@/components/ui/Button';
 import { Accent } from '@/components/ui/primitives';
@@ -47,8 +47,12 @@ export function Hero() {
     motion: () => {
       const split = SplitText.create('[data-hero-title]', { type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true, onSplit: (s) => gsap.from(s.lines, { yPercent: 110, duration: 1.25, ease: EASE.expo, stagger: 0.09, delay: 0.15 }) });
       const intro = gsap.timeline({ defaults: { ease: EASE.out } });
+      // the wipe-up unveil suits the arch on desktop; below lg the photo is the full-bleed
+      // background (and the LCP element), so it stays painted and only settles from a zoom
+      if (window.matchMedia(MQ.desktop).matches) {
+        intro.fromTo('[data-hero-media]', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath' }, 0);
+      }
       intro
-        .fromTo('[data-hero-media]', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
         .from('[data-hero-main] img', { scale: 1.25, duration: 2.2 }, 0)
         .fromTo('[data-hero-fade]', { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.1 }, 0.45);
       markMotionReady();
@@ -57,6 +61,7 @@ export function Hero() {
 
     desktop: () => {
       const section = ref.current!;
+      const holder = section.parentElement!;
       const slot = section.querySelector<HTMLElement>('[data-hero-slot]')!;
       const figure = section.querySelector<HTMLElement>('[data-hero-main]')!;
       const media = section.querySelector<HTMLElement>('[data-hero-media]')!;
@@ -74,7 +79,9 @@ export function Hero() {
         W = s.width;
         H = s.height;
         const A = { x: a.left - s.left, y: a.top - s.top, w: a.width, h: a.height };
-        Object.assign(figure.style, { inset: 'auto', left: `${-A.x}px`, top: `${-A.y}px`, width: `${W}px`, height: `${H}px`, borderRadius: '0', boxShadow: 'none' });
+        // offset with a transform, not left/top: the box keeps its start point, so the
+        // breakout is not recorded as a layout shift (CLS) when it happens after first paint
+        Object.assign(figure.style, { inset: 'auto', left: '0', top: '0', width: `${W}px`, height: `${H}px`, transform: `translate(${-A.x}px, ${-A.y}px)`, borderRadius: '0', boxShadow: 'none' });
         Object.assign(media.style, { inset: 'auto', left: '0', top: '0', width: `${iw}px`, height: `${ih}px`, transformOrigin: '0 0' });
 
         const cx = A.x + A.w / 2;
@@ -100,15 +107,8 @@ export function Hero() {
 
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: () => `+=${Math.round(clamp(window.innerHeight * 1.8, 1300, 1900))}`,
-          scrub: 1,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
+        // the holder's CSS height sets the story length (≈ clamp(1300px, 180vh, 1900px))
+        scrollTrigger: { trigger: holder, start: 'top top', end: () => `+=${stickyDistance(holder, section)}`, scrub: 1, invalidateOnRefresh: true },
       });
 
       // photograph: window + photo layer move as one, segment by segment
@@ -143,17 +143,11 @@ export function Hero() {
     // shorter pin with a slow push-in, the copy easing out and the overlay taking over
     mobile: () => {
       const tablet = window.innerWidth >= 768;
+      const section = ref.current!;
+      const holder = section.parentElement!;
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: ref.current,
-          start: 'top top',
-          end: () => `+=${Math.round(window.innerHeight * (tablet ? 1 : 0.85))}`,
-          scrub: 0.8,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
+        scrollTrigger: { trigger: holder, start: 'top top', end: () => `+=${stickyDistance(holder, section)}`, scrub: 0.8, invalidateOnRefresh: true },
       });
       tl.fromTo('[data-hero-zoom]', { scale: 1 }, { scale: tablet ? 1.1 : 1.08, duration: 1 }, 0)
         .to('[data-hero-content]', { x: tablet ? -40 : -24, autoAlpha: 0.45, duration: 0.25 }, 0)
@@ -167,15 +161,16 @@ export function Hero() {
     reduce: () => markMotionReady(),
   });
 
-  // the wrapper keeps GSAP's .pin-spacer inside a React-owned node, so React
-  // never tries to remove/insert the pinned section from its original parent
+  // the holder is taller than the hero by the story's scroll length; the hero is
+  // sticky inside it (see stickyDistance). Heights: +85svh phones, +100svh tablets,
+  // +clamp(1300px,180vh,1900px) desktop; no extra length with reduced motion.
   return (
-    <div>
+    <div className="-mt-header bg-forest-deep motion-safe:h-[calc(max(600px,100svh)+85svh)] motion-safe:md:h-[calc(max(600px,100svh)+100svh)] motion-safe:lg:h-[calc(max(640px,100svh)+clamp(1300px,180vh,1900px))]">
       <section
         ref={ref}
         data-hero-pin
         aria-labelledby="hero-title"
-        className="on-dark relative -mt-header flex min-h-[max(600px,100svh)] flex-col overflow-hidden bg-[radial-gradient(120%_90%_at_78%_40%,#2c4634_0%,var(--color-forest)_45%,var(--color-forest-deep)_100%)] pt-header text-on-dark lg:min-h-[max(640px,100svh)]"
+        className="on-dark relative flex motion-safe:sticky motion-safe:top-0 min-h-[max(600px,100svh)] flex-col overflow-hidden bg-[radial-gradient(120%_90%_at_78%_40%,#2c4634_0%,var(--color-forest)_45%,var(--color-forest-deep)_100%)] pt-header text-on-dark lg:min-h-[max(640px,100svh)]"
       >
         <div data-hero-warm className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_90%_at_55%_45%,#3b5138_0%,#2a4030_48%,#1b2b20_100%)] opacity-0" aria-hidden="true" />
         <div className="grain pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />

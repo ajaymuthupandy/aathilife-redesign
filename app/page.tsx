@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { home } from '@/content/copy';
-import { zodiacSigns } from '@/content/taxonomy';
+import { categoryGroups, zodiacSigns } from '@/content/taxonomy';
 import { categoryImage, getCatalog, getJournal, productCount, titleOf } from '@/lib/catalog/server';
 import { sortProducts } from '@/lib/catalog/shared';
 import { buildMetadata, JsonLd } from '@/lib/seo';
@@ -13,7 +13,7 @@ import { CatalogueSection } from '@/components/sections/home/CatalogueSection';
 import { MaterialStory } from '@/components/sections/home/MaterialStory';
 import { AathiSource } from '@/components/sections/home/AathiSource';
 import { Testimonials } from '@/components/sections/home/Testimonials';
-import { CampaignBanners, FaqPreview, GokulPicks, JournalPreview, ShopByCategory, ZodiacGrid } from '@/components/sections/home/HomeExtras';
+import { CampaignBanners, DivineCollections, FaqPreview, GokulPicks, JournalPreview, ShopByCategory, ZodiacGrid } from '@/components/sections/home/HomeExtras';
 import { ProductRail } from '@/components/product/ProductRail';
 
 export const metadata: Metadata = buildMetadata({
@@ -24,6 +24,9 @@ export const metadata: Metadata = buildMetadata({
 
 /** The live "Shop by Category" strip. */
 const SHOP_BY = ['sabarimala-season-essentials', 'silver-925', 'panchaloha-impon', 'german-silver', 'copper', 'gold-plated', 'mala', 'bracelet', 'bangles', 'rings', 'anklets', 'pendant', 'special-mala'];
+
+/** The live "Divine Collections" deity strip. */
+const DIVINE = categoryGroups.find((g) => g.key === 'divine')?.items || [];
 
 export default function HomePage() {
   const cat = getCatalog();
@@ -49,7 +52,9 @@ export default function HomePage() {
       <Hero />
       <Intro />
       <ShopByCategory items={SHOP_BY.filter(productCount).map((h) => ({ handle: h, title: titleOf(h), image: categoryImage(h) }))} />
+      <DivineCollections items={DIVINE.filter(productCount).map((h) => ({ handle: h, title: titleOf(h), count: productCount(h), image: categoryImage(h) }))} />
       <ProductRail id="rail-top" eyebrow="Customer favourites" title="Top Moving Products" href="/collections/top-moving-products" products={from('top-moving-products')} tone="stone" />
+      <ProductRail id="rail-karungali" eyebrow="Ebony wood · our flagship" title="Karungali Products" href="/collections/karungali" products={from('karungali')} />
       <RudrakshaStory />
       <ProductRail id="rail-rudraksham" eyebrow="Sacred beads" title="Rudraksham Products" href="/collections/rudraksham" products={from('rudraksham')} />
       <CollectionJourney items={journey} />

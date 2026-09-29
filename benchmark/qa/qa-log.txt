@@ -1,0 +1,55 @@
+PASS [desktop] load / — status 200, overflow 0px
+PASS [desktop] load /collections/all — status 200, overflow 0px
+PASS [desktop] load /collections/karungali — status 200, overflow 0px
+PASS [desktop] load /collections/lord-shiva — status 200, overflow 0px
+PASS [desktop] load /collections/divine-collections — status 200, overflow 0px
+PASS [desktop] load /pages/shop-categories — status 200, overflow 0px
+PASS [desktop] load /pages/about — status 200, overflow 0px
+PASS [desktop] load /pages/faqs — status 200, overflow 0px
+PASS [desktop] load /blogs/aathi-journal — status 200, overflow 0px
+PASS [desktop] load /search?q=karungali — status 200, overflow 0px
+PASS [desktop] load /cart — status 200, overflow 0px
+PASS [desktop] product page from Lord Shiva collection — /products/karungali-german-silver-mala-with-om-damaru-dollar-8mm
+PASS [desktop] primary nav links — HOME | CATEGORIES | PRODUCTS | BLOGS | YOGA CLASSES | FAQS | ABOUT | SUPPORT | CONTACT
+PASS [desktop] mega menu opens and lists Divine Collections group
+PASS [desktop] search overlay returns products for "rudraksha" — 8 product links
+PASS [desktop] add to cart from product card — Cart, 1 items
+PASS [desktop] no console errors during flows
+PASS [desktop] reduced motion: no sticky/extra scroll, reveals visible — {"heroPos":"relative","holderExtra":0,"hidden":0,"height":20449}
+PASS [tablet] load / — status 200, overflow 0px
+PASS [tablet] load /collections/all — status 200, overflow 0px
+PASS [tablet] load /collections/karungali — status 200, overflow 0px
+PASS [tablet] load /collections/lord-shiva — status 200, overflow 0px
+PASS [tablet] load /collections/divine-collections — status 200, overflow 0px
+PASS [tablet] load /pages/shop-categories — status 200, overflow 0px
+PASS [tablet] load /pages/about — status 200, overflow 0px
+PASS [tablet] load /pages/faqs — status 200, overflow 0px
+PASS [tablet] load /blogs/aathi-journal — status 200, overflow 0px
+PASS [tablet] load /search?q=karungali — status 200, overflow 0px
+PASS [tablet] load /cart — status 200, overflow 0px
+PASS [tablet] product page from Lord Shiva collection — /products/karungali-german-silver-mala-with-om-damaru-dollar-8mm
+PASS [tablet] mobile menu opens
+PASS [tablet] search overlay returns products for "rudraksha" — 8 product links
+PASS [tablet] add to cart from product card — Cart, 1 items
+PASS [tablet] no console errors during flows
+PASS [tablet] reduced motion: no sticky/extra scroll, reveals visible — {"heroPos":"relative","holderExtra":0,"hidden":0,"height":20832}
+PASS [mobile] load / — status 200, overflow 0px
+PASS [mobile] load /collections/all — status 200, overflow 0px
+PASS [mobile] load /collections/karungali — status 200, overflow 0px
+PASS [mobile] load /collections/lord-shiva — status 200, overflow 0px
+PASS [mobile] load /collections/divine-collections — status 200, overflow 0px
+PASS [mobile] load /pages/shop-categories — status 200, overflow 0px
+PASS [mobile] load /pages/about — status 200, overflow 0px
+PASS [mobile] load /pages/faqs — status 200, overflow 0px
+PASS [mobile] load /blogs/aathi-journal — status 200, overflow 0px
+PASS [mobile] load /search?q=karungali — status 200, overflow 0px
+PASS [mobile] load /cart — status 200, overflow 0px
+PASS [mobile] product page from Lord Shiva collection — /products/karungali-german-silver-mala-with-om-damaru-dollar-8mm
+PASS [mobile] mobile menu opens
+PASS [mobile] search overlay returns products for "rudraksha" — 8 product links
+PASS [mobile] add to cart from product card — Cart, 1 items
+PASS [mobile] no console errors during flows
+PASS [mobile] reduced motion: no sticky/extra scroll, reveals visible — {"heroPos":"relative","holderExtra":0,"hidden":0,"height":22123}
+PASS [desktop] home internal links resolve (132 unique)
+
+53/53 checks passed

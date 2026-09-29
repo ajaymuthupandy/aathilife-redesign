@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { cn } from '@/lib/cn';
+import { LOCAL_RESIZABLE } from '@/lib/local-image';
 
 interface Props {
   src?: string | null;
@@ -18,11 +19,13 @@ interface Props {
 }
 
 const isRemote = (src: string) => /^https?:|^\/\//.test(src);
+/** Shopify photos and local photos with pre-built widths go through the loader; other local files (logos) are served as-is. */
+const resizable = (src: string) => isRemote(src) || LOCAL_RESIZABLE.test(src);
 
 /**
  * Responsive image. Product photography (Shopify CDN) is resized by the CDN
- * through the custom loader; local AathiLife assets are already optimised WebP
- * and are served as-is. Shows a quiet placeholder if an original is missing.
+ * through the custom loader; local AathiLife photos are served from pre-built
+ * width buckets (lib/local-image.ts). Shows a quiet placeholder if an original is missing.
  */
 export function Img({ src, alt, w, h, fill, sizes = '100vw', priority, className, ...data }: Props) {
   if (!src) {
@@ -36,13 +39,12 @@ export function Img({ src, alt, w, h, fill, sizes = '100vw', priority, className
       </span>
     );
   }
-  const remote = isRemote(src);
   const common = {
     src: src.startsWith('//') ? `https:${src}` : src,
     alt,
     sizes,
     className: cn(fill && 'object-cover', className),
-    unoptimized: !remote,
+    unoptimized: !resizable(src),
     ...data,
     ...(priority ? { loading: 'eager' as const, fetchPriority: 'high' as const } : {}),
   };

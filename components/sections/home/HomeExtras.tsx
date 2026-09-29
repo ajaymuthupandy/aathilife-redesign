@@ -33,6 +33,38 @@ export function ShopByCategory({ items }: { items: (CollectionRef & { image: Ima
   );
 }
 
+/* ---------- Divine collections (the live "Divine Collections" deity strip) ---------- */
+export function DivineCollections({ items }: { items: (CollectionRef & { count: number; image: ImageRef | null })[] }) {
+  if (!items.length) return null;
+  return (
+    <Reveal as="section" aria-labelledby="divine-title" className="py-section-tight">
+      <ScrollRail
+        eyebrow="Idols & devotion"
+        title={
+          <>
+            Divine <Accent>collections</Accent>
+          </>
+        }
+        titleId="divine-title"
+        href="/collections/divine-collections"
+        trackClass="auto-cols-[clamp(140px,40vw,190px)] lg:auto-cols-[clamp(150px,13vw,210px)]"
+      >
+        {items.map((c) => (
+          <Link key={c.handle} href={`/collections/${c.handle}`} className="group flex flex-col items-center gap-3 text-center">
+            <span className="relative block aspect-[4/5] w-full overflow-hidden rounded-arch bg-paper-2 outline outline-offset-[5px] outline-line transition-[outline-color] duration-400 group-hover:outline-gold">
+              <Img src={c.image?.src} alt="" fill sizes="(max-width: 1023px) 40vw, 210px" className="object-[50%_70%] transition-transform duration-900 ease-silk group-hover:scale-105" />
+            </span>
+            <span className="flex flex-col gap-0.5">
+              <span className="font-display text-[1.2rem] leading-tight font-semibold">{c.title}</span>
+              <span className="text-2xs font-semibold tracking-[0.14em] text-muted uppercase">{c.count} pieces</span>
+            </span>
+          </Link>
+        ))}
+      </ScrollRail>
+    </Reveal>
+  );
+}
+
 /* ---------- Campaign banners (the live homepage hero slides, preserved) ---------- */
 const BANNER_LINKS: Record<string, string> = {
   welcome: '/collections/all',

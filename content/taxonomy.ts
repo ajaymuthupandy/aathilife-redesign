@@ -27,6 +27,7 @@ export const categoryGroups: CategoryGroup[] = [
     ],
   },
   { key: 'idols', label: 'Idols & Statues', items: ['god-idols', 'shivalingam', 'statues', 'pyramids', 'panchaloha-impon'] },
+  { key: 'divine', label: 'Divine Collections', items: ['lord-shiva', 'lord-vishnu', 'lord-murugan', 'lord-ayyappa', 'lord-krishna', 'lord-ganesha', 'lord-hanuman', 'goddess-lakshmi'] },
   { key: 'dresses', label: 'Dresses', items: ['veshti-dhoti', 'shorts'] },
   {
     key: 'others',

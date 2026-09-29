@@ -235,11 +235,6 @@
     animation: reveal-fallback 0.6s ease 2.5s forwards;
   }
 }
-/* the pinned home hero: if the mobile URL bar collapses mid-pin, the strip it
-   uncovers shows forest instead of paper */
-.pin-spacer:has(> [data-hero-pin]) {
-  background: var(--color-forest-deep);
-}
 @keyframes reveal-fallback {
   to {
     opacity: 1;

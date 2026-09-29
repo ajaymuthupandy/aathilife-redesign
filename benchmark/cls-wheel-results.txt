@@ -1,0 +1,12 @@
+== 1440 900
+https://aathilife.com/ {"entries":0,"sum":0,"cwvCLS":0,"height":15677}
+https://aathilife-redesign.vercel.app/ {"entries":9,"sum":6.597,"cwvCLS":1,"height":26937}
+http://localhost:3100/ {"entries":1,"sum":0,"cwvCLS":0,"height":26691}
+== 768 1024
+https://aathilife.com/ {"entries":0,"sum":0,"cwvCLS":0,"height":13288}
+https://aathilife-redesign.vercel.app/ {"entries":2,"sum":0.984,"cwvCLS":0.984,"height":20804}
+http://localhost:3100/ {"entries":0,"sum":0,"cwvCLS":0,"height":21856}
+== 390 844
+https://aathilife.com/ {"entries":0,"sum":0,"cwvCLS":0,"height":14550}
+https://aathilife-redesign.vercel.app/ {"entries":2,"sum":0.865,"cwvCLS":0.865,"height":21815}
+http://localhost:3100/ {"entries":0,"sum":0,"cwvCLS":0,"height":22840}
