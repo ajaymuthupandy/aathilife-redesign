@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { home, about } from '@/content/copy';
 import { assets } from '@/lib/assets';
 import { useMotion, useReveals } from '@/components/animations/hooks';
-import { gsap, SplitText } from '@/components/animations/gsap';
+import { gsap, SCRUB, SplitText } from '@/components/animations/gsap';
 import { Icon } from '@/components/ui/Icon';
 import { Img } from '@/components/ui/Img';
 import { TextLink } from '@/components/ui/Button';
@@ -16,7 +16,7 @@ export function Intro() {
   useMotion(ref, {
     motion: () => {
       const split = SplitText.create('[data-statement]', { type: 'words', aria: 'none' }); // words stay readable text: an aria-label is not allowed on <p>
-      gsap.fromTo(split.words, { opacity: 0.18 }, { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: '[data-statement]', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+      gsap.fromTo(split.words, { opacity: 0.18 }, { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: '[data-statement]', start: 'top 80%', end: 'bottom 45%', scrub: SCRUB.drift } });
       return () => split.revert();
     },
   });

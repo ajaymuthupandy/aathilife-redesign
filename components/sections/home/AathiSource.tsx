@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import { useMotion } from '@/components/animations/hooks';
-import { gsap, SplitText, EASE, markMotionReady } from '@/components/animations/gsap';
+import { gsap, SplitText, EASE, SCRUB, markMotionReady } from '@/components/animations/gsap';
 import { Img } from '@/components/ui/Img';
 import { Arrow, buttonClass } from '@/components/ui/Button';
 import { Accent } from '@/components/ui/primitives';
@@ -33,7 +33,7 @@ export function AathiSource() {
         .to('[data-src-word]', { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12 }, 1.1);
 
       // slow scroll drift of the photograph inside its frame
-      gsap.fromTo('[data-src-drift]', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo('[data-src-drift]', { yPercent: -4 }, { yPercent: 4, ease: 'none', force3D: true, scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: SCRUB.drift } });
 
       markMotionReady();
       return () => split.revert();

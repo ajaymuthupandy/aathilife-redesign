@@ -13,7 +13,7 @@
  *   data-parallax="0.12"   scroll-linked vertical drift (fraction of height)
  */
 import type { RefObject } from 'react';
-import { gsap, ScrollTrigger, SplitText, useGSAP, MQ, EASE, markMotionReady, type MQKey } from './gsap';
+import { gsap, ScrollTrigger, SplitText, useGSAP, MQ, EASE, SCRUB, markMotionReady, type MQKey } from './gsap';
 
 type MatchFn = (ctx: gsap.Conditions) => void | (() => void);
 export type MotionSetups = Partial<Record<MQKey, MatchFn>>;
@@ -41,10 +41,21 @@ export function useMotion(scope: RefObject<HTMLElement | null>, setups: MotionSe
  */
 function revealSet(els: HTMLElement[], from: gsap.TweenVars, to: gsap.TweenVars, start: string) {
   if (!els.length) return;
-  gsap.set(els, from);
+  // read every position before the first write: measuring after gsap.set would force a
+  // layout per element and see the offset start state instead of the resting position
   const fold = window.innerHeight;
-  const now = els.filter((el) => el.getBoundingClientRect().top < fold);
-  const later = els.filter((el) => !now.includes(el));
+  const vw = window.innerWidth;
+  const now: HTMLElement[] = [];
+  const later: HTMLElement[] = [];
+  els.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    // cards parked beyond the edge of a horizontal rail are simply shown: animating
+    // them costs frames nobody sees and drags the stagger out
+    if (r.right <= 0 || r.left >= vw) return;
+    (r.top < fold ? now : later).push(el);
+  });
+  if (!now.length && !later.length) return;
+  gsap.set([...now, ...later], from);
   if (now.length) gsap.to(now, { ...to, delay: 0.2 });
   if (later.length) ScrollTrigger.batch(later, { start, once: true, onEnter: (batch) => gsap.to(batch, { ...to, overwrite: true }) });
 }
@@ -87,7 +98,8 @@ function imageReveal(root: HTMLElement) {
   rendered(gsap.utils.toArray<HTMLElement>('[data-reveal-image]', root)).forEach((wrap) => {
     const img = wrap.querySelector('img');
     const tl = gsap.timeline({ scrollTrigger: { trigger: wrap, start: 'top 85%', once: true } });
-    tl.fromTo(wrap, { clipPath: 'inset(18% 12% 18% 12%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: EASE.inOut });
+    // clearProps: once open, the wrapper's own overflow/radius clip it — no mask left to composite on every scroll
+    tl.fromTo(wrap, { clipPath: 'inset(18% 12% 18% 12%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: EASE.inOut, clearProps: 'clipPath' });
     if (img) tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.8, ease: EASE.out }, 0);
   });
 }
@@ -98,7 +110,7 @@ function parallax(root: HTMLElement, factor: number) {
     gsap.fromTo(
       el,
       { yPercent: -amt / 2 },
-      { yPercent: amt / 2, ease: 'none', scrollTrigger: { trigger: el.parentElement || el, start: 'top bottom', end: 'bottom top', scrub: true } },
+      { yPercent: amt / 2, ease: 'none', force3D: true, scrollTrigger: { trigger: el.parentElement || el, start: 'top bottom', end: 'bottom top', scrub: SCRUB.drift } },
     );
   });
 }
@@ -154,7 +166,7 @@ export function usePinnedSection(
         if (!holder || !stage) return;
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: holder, start: 'top top', end: () => `+=${stickyDistance(holder, stage)}`, scrub: 0.8, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: holder, start: 'top top', end: () => `+=${stickyDistance(holder, stage)}`, scrub: SCRUB.story, invalidateOnRefresh: true },
         });
         opts.build(tl);
       },
@@ -189,7 +201,7 @@ export function useHorizontalScroll(scope: RefObject<HTMLElement | null>, opts: 
             trigger: holder,
             start: 'top top',
             end: () => `+=${distance()}`,
-            scrub: 0.9,
+            scrub: SCRUB.story,
             invalidateOnRefresh: true,
             onUpdate: (st) => opts.onProgress?.(st.progress),
           },

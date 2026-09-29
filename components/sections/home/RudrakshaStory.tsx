@@ -78,7 +78,7 @@ export function RudrakshaStory() {
               {steps.map((s, i) => {
                 const a = assets.story[s.key];
                 return (
-                  <div key={s.key} data-story-img className="absolute inset-0 [clip-path:inset(0%_0%_0%_0%)]" style={{ zIndex: steps.length - i }}>
+                  <div key={s.key} data-story-img className="absolute inset-0 will-change-transform [clip-path:inset(0%_0%_0%_0%)]" style={{ zIndex: steps.length - i }}>
                     <Img src={a.src} alt={i === 0 ? 'Natural Rudraksha beads held in cupped hands over a paddy field' : ''} fill sizes="520px" />
                   </div>
                 );

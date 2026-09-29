@@ -1,7 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { markMotionReady, refreshSoon, ScrollTrigger } from './gsap';
+import { markMotionReady, refreshSoon } from './gsap';
 
 /**
  * Keeps ScrollTrigger measurements correct as the page changes: after route
@@ -30,13 +30,9 @@ export function MotionRoot() {
       }
     });
     ro.observe(main);
-    const onLoad = () => ScrollTrigger.refresh();
-    window.addEventListener('load', onLoad, { once: true });
+    // (ScrollTrigger already refreshes itself on window load)
     document.fonts?.ready.then(() => refreshSoon(50));
-    return () => {
-      ro.disconnect();
-      window.removeEventListener('load', onLoad);
-    };
+    return () => ro.disconnect();
   }, []);
 
   return null;

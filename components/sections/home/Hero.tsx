@@ -5,7 +5,7 @@ import { home } from '@/content/copy';
 import { site } from '@/content/site';
 import { assets } from '@/lib/assets';
 import { stickyDistance, useMotion } from '@/components/animations/hooks';
-import { gsap, ScrollTrigger, EASE, SplitText, markMotionReady, MQ } from '@/components/animations/gsap';
+import { gsap, ScrollTrigger, EASE, SCRUB, SplitText, markMotionReady, MQ } from '@/components/animations/gsap';
 import { Img } from '@/components/ui/Img';
 import { Arrow, buttonClass } from '@/components/ui/Button';
 import { Accent } from '@/components/ui/primitives';
@@ -108,7 +108,7 @@ export function Hero() {
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         // the holder's CSS height sets the story length (≈ clamp(1300px, 180vh, 1900px))
-        scrollTrigger: { trigger: holder, start: 'top top', end: () => `+=${stickyDistance(holder, section)}`, scrub: 1, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: holder, start: 'top top', end: () => `+=${stickyDistance(holder, section)}`, scrub: SCRUB.story, invalidateOnRefresh: true },
       });
 
       // photograph: window + photo layer move as one, segment by segment
@@ -132,7 +132,14 @@ export function Hero() {
         // soft hand-off to the paper-toned collections below
         .to('[data-hero-veil]', { opacity: 1, duration: 0.3 }, 0.7);
 
+      // the looping scroll cue fades out with the footer early in the story: stop it ticking once it's gone
+      const cue = section.querySelector<HTMLElement>('[data-hero-cue]');
+      const cuePlay = (on: boolean) => cue && (cue.style.animationPlayState = on ? '' : 'paused');
+      const cueStop = ScrollTrigger.create({ trigger: holder, start: 'top -15%', onEnter: () => cuePlay(false), onLeaveBack: () => cuePlay(true) });
+
       return () => {
+        cueStop.kill();
+        cue?.style.removeProperty('animation-play-state');
         ScrollTrigger.removeEventListener('refreshInit', layout);
         figure.removeAttribute('style');
         media.removeAttribute('style');
@@ -147,7 +154,7 @@ export function Hero() {
       const holder = section.parentElement!;
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: holder, start: 'top top', end: () => `+=${stickyDistance(holder, section)}`, scrub: 0.8, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: holder, start: 'top top', end: () => `+=${stickyDistance(holder, section)}`, scrub: SCRUB.story, invalidateOnRefresh: true },
       });
       tl.fromTo('[data-hero-zoom]', { scale: 1 }, { scale: tablet ? 1.1 : 1.08, duration: 1 }, 0)
         .to('[data-hero-content]', { x: tablet ? -40 : -24, autoAlpha: 0.45, duration: 0.25 }, 0)
@@ -251,7 +258,7 @@ export function Hero() {
             ))}
           </ul>
           <span className="flex flex-none items-center gap-3 text-2xs tracking-[0.2em] text-on-dark-muted uppercase">
-            Scroll <span className="h-9 w-px animate-scrollcue bg-[linear-gradient(var(--color-gold-soft),transparent)]" />
+            Scroll <span data-hero-cue className="h-9 w-px animate-scrollcue bg-[linear-gradient(var(--color-gold-soft),transparent)]" />
           </span>
         </div>
       </section>

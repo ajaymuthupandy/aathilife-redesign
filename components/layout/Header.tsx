@@ -6,7 +6,7 @@ import { primaryNav } from '@/content/navigation';
 import { useCart, useUI, useWishlist } from '@/lib/store';
 import { cn } from '@/lib/cn';
 import type { NavCollection } from '@/lib/catalog/server';
-import { gsap, ScrollTrigger } from '@/components/animations/gsap';
+import { gsap, prefersReducedMotion, ScrollTrigger } from '@/components/animations/gsap';
 import { Icon } from '@/components/ui/Icon';
 import { iconButtonClass } from '@/components/ui/Button';
 import { Logo } from './Logo';
@@ -45,21 +45,27 @@ export function Header({ collections }: { collections: Record<string, NavCollect
   useEffect(() => {
     const el = ref.current!;
     let hidden = false;
+    // runs on every scroll frame: only touch React state when the value actually flips
+    let past = window.scrollY > 40;
     const st = ScrollTrigger.create({
       start: 0,
       end: 'max',
       onUpdate: (self) => {
         const y = self.scroll();
-        setScrolled(y > 40);
+        if (y > 40 !== past) {
+          past = y > 40;
+          setScrolled(past);
+        }
         const shouldHide = self.direction === 1 && y > 520 && !document.body.classList.contains('is-locked');
         if (shouldHide !== hidden) {
           hidden = shouldHide;
-          gsap.to(el, { yPercent: hidden ? -100 : 0, duration: hidden ? 0.45 : 0.6, ease: hidden ? 'power2.in' : 'power3.out', overwrite: true });
+          const still = prefersReducedMotion();
+          gsap.to(el, { yPercent: hidden ? -100 : 0, duration: still ? 0 : hidden ? 0.45 : 0.6, ease: hidden ? 'power2.in' : 'power3.out', overwrite: true });
           if (hidden) setMega(false);
         }
       },
     });
-    const raf = requestAnimationFrame(() => setScrolled(window.scrollY > 40));
+    const raf = requestAnimationFrame(() => setScrolled((past = window.scrollY > 40)));
     return () => {
       cancelAnimationFrame(raf);
       st.kill();
@@ -86,7 +92,7 @@ export function Header({ collections }: { collections: Record<string, NavCollect
       onMouseLeave={closeMegaSoon}
       className={cn(
         'sticky top-0 z-50 h-header transition-[background-color,color,border-color] duration-500 ease-silk will-change-transform',
-        solid ? 'border-b border-line bg-paper/92 text-ink backdrop-blur-md backdrop-saturate-120' : 'on-dark border-b border-transparent bg-transparent text-on-dark',
+        solid ? 'border-b border-line bg-paper/92 text-ink lg:backdrop-blur-md lg:backdrop-saturate-120' : 'on-dark border-b border-transparent bg-transparent text-on-dark',
       )}
     >
       <div className="wrap relative flex h-full items-center justify-between gap-2 nav:justify-start nav:gap-7">

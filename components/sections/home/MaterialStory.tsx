@@ -7,7 +7,7 @@ import { assets } from '@/lib/assets';
 import { cn } from '@/lib/cn';
 import { pad2 } from '@/lib/format';
 import { stickyDistance, useMotion, useReveals } from '@/components/animations/hooks';
-import { EASE, gsap, prefersReducedMotion, ScrollTrigger } from '@/components/animations/gsap';
+import { EASE, gsap, prefersReducedMotion, SCRUB, ScrollTrigger } from '@/components/animations/gsap';
 import { Img } from '@/components/ui/Img';
 import { Icon } from '@/components/ui/Icon';
 import { textLinkClass } from '@/components/ui/Button';
@@ -73,10 +73,11 @@ export function MaterialStory() {
             if (i !== seeking.current.to) return;
             endSeek();
           }
-          setActive(i);
+          // onUpdate fires every scroll frame; re-render only when the material changes
+          if (i !== shown.current) setActive(i);
         },
       });
-      gsap.fromTo('[data-mat-drift]', { yPercent: -2.5 }, { yPercent: 2.5, ease: 'none', scrollTrigger: { trigger: holder, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo('[data-mat-drift]', { yPercent: -2.5 }, { yPercent: 2.5, ease: 'none', force3D: true, scrollTrigger: { trigger: holder, start: 'top bottom', end: 'bottom top', scrub: SCRUB.drift } });
       return () => {
         pin.current = null;
         endSeek();

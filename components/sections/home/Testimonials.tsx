@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { home } from '@/content/copy';
 import { assets } from '@/lib/assets';
 import { useMotion, useReveals } from '@/components/animations/hooks';
-import { gsap } from '@/components/animations/gsap';
+import { gsap, ScrollTrigger } from '@/components/animations/gsap';
 import { Img } from '@/components/ui/Img';
 import { SectionHead } from '@/components/ui/primitives';
 
@@ -14,14 +14,21 @@ export function Testimonials() {
   useMotion(ref, {
     motion: () => {
       const row = ref.current!.querySelector<HTMLElement>('[data-row]')!;
-      const tween = gsap.to(row, { xPercent: -50, ease: 'none', duration: 70, repeat: -1 });
-      const pause = () => tween.pause();
-      const play = () => tween.play();
+      // force3D keeps the row on its own compositor layer, so each tick only moves it (no repaint)
+      const tween = gsap.to(row, { xPercent: -50, ease: 'none', duration: 70, repeat: -1, force3D: true, paused: true });
+      // it only runs while on screen: off screen an endless tween keeps the ticker and paint busy on every frame
+      let visible = false;
+      let held = false;
+      const sync = () => (visible && !held ? tween.play() : tween.pause());
+      const st = ScrollTrigger.create({ trigger: row, start: 'top bottom', end: 'bottom top', onToggle: (self) => ((visible = self.isActive), sync()) });
+      const pause = () => ((held = true), sync());
+      const play = () => ((held = false), sync());
       row.addEventListener('mouseenter', pause);
       row.addEventListener('mouseleave', play);
       row.addEventListener('focusin', pause);
       row.addEventListener('focusout', play);
       return () => {
+        st.kill();
         row.removeEventListener('mouseenter', pause);
         row.removeEventListener('mouseleave', play);
         row.removeEventListener('focusin', pause);
