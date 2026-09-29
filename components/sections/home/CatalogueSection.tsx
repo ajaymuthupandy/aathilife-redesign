@@ -83,7 +83,7 @@ export function CatalogueSection({ chips, initial, total }: { chips: CollectionR
           ))}
         </div>
         <div className={productGridClass} ref={grid} data-stagger aria-live="polite" aria-busy={!list}>
-          {list ? list.map((p, i) => <ProductCard key={p.handle} product={p} priority={i < 2} />) : Array.from({ length: 8 }, (_, i) => <ProductCardSkeleton key={i} />)}
+          {list ? list.map((p) => <ProductCard key={p.handle} product={p} />) : Array.from({ length: 8 }, (_, i) => <ProductCardSkeleton key={i} />)}
         </div>
         <div className="mt-12 flex justify-center">
           <Link href={active === 'all' ? '/collections/top-moving-products' : `/collections/${active}`} className={buttonClass({ variant: 'solid' })}>

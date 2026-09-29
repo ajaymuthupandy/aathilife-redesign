@@ -17,3 +17,7 @@ benchmark/lighthouse
 benchmark/qa/*.png
 benchmark/*.log
 benchmark/*.py
+
+# hero benchmark raw output (regenerate with benchmark/hero/run-suite.sh)
+benchmark/hero/*.json
+benchmark/hero/shots

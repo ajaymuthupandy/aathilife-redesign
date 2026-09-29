@@ -230,7 +230,7 @@
    never initialises, the fallback animation shows everything after 2.5s.
    html.motion-ready is set once the reveal system is running. */
 @media (prefers-reduced-motion: no-preference) {
-  html.js:not(.motion-ready) :is([data-reveal], [data-stagger] > *, [data-reveal-text], [data-hero-fade]) {
+  html.js:not(.motion-ready) :is([data-reveal], [data-stagger] > *, [data-reveal-text]) {
     opacity: 0;
     animation: reveal-fallback 0.6s ease 2.5s forwards;
   }
@@ -238,6 +238,50 @@
 @keyframes reveal-fallback {
   to {
     opacity: 1;
+  }
+}
+
+/* ---------- hero entrance ----------
+   Pure CSS, so it starts with the first paint instead of waiting for hydration
+   (the hero is above the fold and its photograph is the LCP element). Only the
+   `backwards` fill hides anything, and only for the stagger delay; with reduced
+   motion everything is simply shown. Timings mirror the former GSAP intro. */
+.hero-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.hero-line > span {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line > span {
+    animation: hero-line 1.25s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--i, 0) * 0.09s) backwards;
+  }
+  .hero-rise {
+    animation: hero-rise 1.1s cubic-bezier(0.215, 0.61, 0.355, 1) calc(0.45s + var(--i, 0) * 0.1s) backwards;
+  }
+  /* the photograph is the LCP element on every breakpoint, so it only settles from a zoom and is
+     never clipped or faded (the former desktop clip-path wipe kept it off-screen for 1.6s) */
+  .hero-settle {
+    animation: hero-settle 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+  }
+}
+@keyframes hero-line {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+@keyframes hero-settle {
+  from {
+    transform: scale(1.25);
   }
 }
 
