@@ -24,6 +24,11 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'aathilife.com', pathname: '/cdn/shop/**' },
     ],
   },
+  // product & collection pages render on demand and read data/ via fs at runtime
+  outputFileTracingIncludes: {
+    '/products/[handle]': ['./data/*.json', './data/products/**'],
+    '/collections/[handle]': ['./data/*.json'],
+  },
   experimental: {
     optimizePackageImports: ['gsap'],
   },

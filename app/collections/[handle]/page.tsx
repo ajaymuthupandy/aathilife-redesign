@@ -15,9 +15,10 @@ import { Breadcrumbs, chipClass, Eyebrow, leadClass } from '@/components/ui/prim
 
 type Props = { params: Promise<{ handle: string }> };
 
-export const dynamicParams = false;
+/** Only /collections/all is prebuilt; the rest render on first request and stay cached until the next deploy. */
+export const revalidate = false;
 export function generateStaticParams() {
-  return [{ handle: 'all' }, ...getCatalog().collections.map((c) => ({ handle: c.handle }))];
+  return [{ handle: 'all' }];
 }
 
 const ALL_DESCRIPTION = 'The complete Aathi Life catalogue — Karungali, Rudraksha, gemstones, silver, Panchaloha, idols, mats and wellness essentials, energized after pooja.';
