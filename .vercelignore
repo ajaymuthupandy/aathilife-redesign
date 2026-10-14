@@ -1,7 +1,0 @@
-.vercel-cli
-.env*
-_scrape
-node_modules
-.next
-benchmark
-aathilife-redesign-benchmark.md

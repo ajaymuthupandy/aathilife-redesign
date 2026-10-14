@@ -2,7 +2,7 @@
 
 The AathiLife storefront — the complete live catalogue, content and commerce journey of [aathilife.com](https://aathilife.com), presented as a natural, editorial spiritual-commerce experience.
 
-**Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript (strict) · Tailwind CSS 4 · GSAP 3.15 + ScrollTrigger + SplitText (`@gsap/react`) · Vercel
+**Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript (strict) · Tailwind CSS 4 · GSAP 3.15 + ScrollTrigger + SplitText (`@gsap/react`)
 
 ```bash
 npm install
@@ -48,7 +48,7 @@ scripts/                  sync-catalog.mjs · sync-assets.mjs
 ```
 
 ### Data
-The live store is **Shopify**. `scripts/sync-catalog.mjs` reads only public storefront endpoints (`/products.json`, `/collections.json`, per-collection product lists, the Aathi Journal Atom feed, policy pages) and writes typed JSON to `data/`. Vercel runs it on every build (`npm run vercel-build`, keeping the committed snapshot if the store is unreachable), so **redeploying refreshes the catalogue**.
+The live store is **Shopify**. `scripts/sync-catalog.mjs` reads only public storefront endpoints (`/products.json`, `/collections.json`, per-collection product lists, the Aathi Journal Atom feed, policy pages) and writes typed JSON to `data/`. Run `npm run sync` to refresh the catalogue.
 
 Pages read the snapshot on the server (`lib/catalog/server.ts`) and are statically generated. The browser only downloads the catalogue (`/data/catalog.json`, emitted at build time) when a feature needs the whole list — search, filtering/sorting and the wishlist. Product pages fetch live price and availability from `/api/product` (Shopify's JSON endpoints send no CORS headers, so this is proxied server-side). To move to the Shopify Storefront API, replace the readers in `lib/catalog/server.ts`.
 
@@ -68,7 +68,7 @@ Pages read the snapshot on the server (`lib/catalog/server.ts`) and are statical
 | `SHOPIFY_STORE_URL` | `https://aathilife.com` | Source store for `npm run sync` and `/api/product` |
 | `NEXT_PUBLIC_STORE_URL` | `https://aathilife.com` | Cart, checkout, account and form endpoints |
 | `NEXT_PUBLIC_SITE_URL` | `https://aathilife.com` | Canonical URLs, sitemap, structured data |
-| `PUBLIC_ORIGIN` | Vercel production URL | Absolute URLs for locally hosted Open Graph images |
+| `PUBLIC_ORIGIN` | `NEXT_PUBLIC_SITE_URL` | Absolute URLs for locally hosted Open Graph images |
 | `ALLOW_INDEXING` | unset | Set to `true` to remove the `X-Robots-Tag: noindex` header |
 
 > **Preview indexing:** canonicals point to `https://aathilife.com` and every response carries `X-Robots-Tag: noindex, follow`, so this deployment never competes with the live store. **Set `ALLOW_INDEXING=true` when aathilife.com is pointed at this deployment.**
@@ -85,7 +85,5 @@ Tokens live in `app/globals.css` (`@theme`): forest, paper, stone, wood, moss an
 Declarative attributes (`data-reveal`, `data-stagger`, `data-reveal-text`, `data-reveal-image`, `data-parallax`) are wired by `useReveals` inside `<Reveal>` boundaries, so Server Components stay declarative. All GSAP work runs through `useGSAP` + `gsap.matchMedia()` and is reverted on unmount (no leaked or duplicated ScrollTriggers). Reveal targets are pre-hidden before first paint only when JS is available (`html.js`), content already on screen animates immediately, pins and horizontal scroll run on desktop only, touch screens get native snap scrollers, and `prefers-reduced-motion` removes motion entirely.
 
 ## Assets
-Local, optimised WebP under `public/assets`: logo and favicons (the original emblem, never redrawn), editorial photography, homepage campaign banners, category, zodiac and journal images, customer testimonial screenshots and story photography. **Product photography** (≈1,400 images) is served from the store's own Shopify CDN at responsive widths through `lib/image-loader.ts` (Shopify negotiates WebP/AVIF), so it always matches the live catalogue and does not consume Vercel image-optimisation quota.
+Local, optimised WebP under `public/assets`: logo and favicons (the original emblem, never redrawn), editorial photography, homepage campaign banners, category, zodiac and journal images, customer testimonial screenshots and story photography. **Product photography** (≈1,400 images) is served from the store's own Shopify CDN at responsive widths through `lib/image-loader.ts` (Shopify negotiates WebP/AVIF), so it always matches the live catalogue.
 
-## Deployment
-Vercel, framework **Next.js** (`vercel.json` → `npm run vercel-build`). `/api/product` is the only function; everything else is static.

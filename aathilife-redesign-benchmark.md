@@ -5,7 +5,7 @@
 | | URL |
 |---|---|
 | Original | https://aathilife.com/ |
-| Existing redesign (before this work) | https://aathilife-redesign.vercel.app/ (deployed `f08a68a`) |
+| Existing redesign (before this work) | commit `f08a68a` (former preview deployment, since deleted) |
 | Final redesign (after this work) | local production build, `next start` on http://localhost:3100 (dev preview: http://localhost:3000) |
 
 Everything in this report was measured with headless Chromium (Playwright/patchright) and Lighthouse 12.8.2. Anything not measured is marked **not measured**. Raw data lives in [`benchmark/`](benchmark/).

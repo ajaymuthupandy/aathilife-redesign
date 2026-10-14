@@ -12,7 +12,6 @@
     "typecheck": "tsc --noEmit",
     "sync": "node scripts/sync-catalog.mjs",
     "assets": "node scripts/sync-assets.mjs",
-    "vercel-build": "node scripts/sync-catalog.mjs --soft && node scripts/resize-assets.mjs && next build"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

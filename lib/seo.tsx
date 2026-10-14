@@ -15,7 +15,7 @@ export const absolute = (path: string) => `${config.siteUrl}${path}`;
  */
 const assetOrigin = (
   process.env.PUBLIC_ORIGIN ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : config.siteUrl)
+  config.siteUrl
 ).replace(/\/$/, '');
 export const absImage = (src?: string | null) =>
   !src ? `${assetOrigin}${DEFAULT_IMAGE}` : src.startsWith('http') ? src : src.startsWith('//') ? `https:${src}` : `${assetOrigin}${src}`;
